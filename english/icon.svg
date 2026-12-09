@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#2346ff"/>
+  <g transform="rotate(-8 256 250)">
+    <rect x="112" y="142" width="288" height="224" rx="24" fill="#0f2399" transform="translate(12 16)"/>
+    <rect x="112" y="142" width="288" height="224" rx="24" fill="#ffffff"/>
+    <rect x="112" y="194" width="288" height="7" fill="#ff6b6b"/>
+    <g fill="#d3defc"><rect x="134" y="242" width="244" height="5"/><rect x="134" y="288" width="244" height="5"/><rect x="134" y="334" width="244" height="5"/></g>
+    <text x="250" y="322" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="122" fill="#151a2b">Aa</text>
+  </g>
+  <circle cx="352" cy="346" r="56" fill="#ffd400"/>
+  <path d="M325 346l18 18 35-37" fill="none" stroke="#151a2b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

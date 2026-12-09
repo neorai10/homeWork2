@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מסע דקדוק</title>
+<meta name="claude:search" content="An English grammar practice game with explanations in Hebrew. You move along a map of levels (to be, present simple, articles, past tense, present perfect, conditionals, passive and more), answer fill-in, find-the-mistake, word-order and true-or-false questions, and lose hearts on mistakes. Notebook-paper look with a pencil mascot, confetti, star ratings and timed chapter tests, like a language-learning app.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2346ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מסע דקדוק">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.2C6.6 17.2 2.5 13.6 2.5 9.2 2.5 6 4.9 3.6 7.9 3.6c1.7 0 3.2.8 4.1 2.1.9-1.3 2.4-2.1 4.1-2.1 3 0 5.4 2.4 5.4 5.6 0 4.4-4.1 8-9.5 12z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 2c.6 3.3 4 5.4 5.2 8.7 1.6 4.2-1.2 10.3-5.8 10.3-4 0-6.8-3-6.8-6.8 0-2.6 1.3-4.7 3.2-6 .1 1.7.8 3 2 3.6-.6-3.7.5-7.2 2.2-9.8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8.3 10.5V8a3.7 3.7 0 0 1 7.1-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.6L19.2 7.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 18.5V5a2 2 0 0 1 2-2h12v13.5H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/><path d="M9 7.5h6"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></g></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3.5 9.2h3.8L12 5v14l-4.7-4.2H3.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.8v4.6h-4.6"/></g></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10v5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.5H4v1.2a3.8 3.8 0 0 0 3.8 3.8M17 5.5h3v1.2a3.8 3.8 0 0 1-3.8 3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 13.2h3v3.8h-3zM7.5 17.5h9v3h-9z" fill="currentColor"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2L4.5 13.5h6.2L9.8 22l9.2-12h-6.3z" fill="currentColor"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.5 12z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></g></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- HOME / MAP -->
+  <section id="home" class="screen on" aria-label="מפת השלבים">
+    <header class="top">
+      <div class="top-row">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <g transform="rotate(-8 32 32)">
+            <rect x="9" y="15" width="46" height="36" rx="6" fill="#0f2399" transform="translate(2 3)"/>
+            <rect x="9" y="15" width="46" height="36" rx="6" fill="#fff"/>
+            <rect x="9" y="23" width="46" height="2" fill="#ff6b6b"/>
+            <rect x="13" y="31" width="38" height="1.4" fill="#cfdcff"/><rect x="13" y="38" width="38" height="1.4" fill="#cfdcff"/><rect x="13" y="45" width="38" height="1.4" fill="#cfdcff"/>
+            <text x="31" y="45" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="19" fill="#151a2b">Aa</text>
+          </g>
+          <circle cx="49" cy="48" r="10" fill="#ffd400"/><path d="M44.5 48l3 3 5.5-6" fill="none" stroke="#151a2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand">
+          <h1>מסע דקדוק</h1>
+          <p>18 נושאים ו-4 מבחנים</p>
+        </div>
+        <button class="icon-btn on-blue" id="btnSettings" aria-label="הגדרות"><svg class="ic"><use href="#i-sliders"/></svg></button>
+      </div>
+      <div class="stats">
+        <div class="stat"><svg class="ic st-star"><use href="#i-star"/></svg><b id="stStars">0</b><span>כוכבים</span></div>
+        <div class="stat"><svg class="ic st-flame"><use href="#i-flame"/></svg><b id="stStreak">0</b><span>ימים ברצף</span></div>
+        <button class="stat stat-btn" id="btnMistakes"><svg class="ic st-redo"><use href="#i-redo"/></svg><b id="stMist">0</b><span>טעויות לתרגול</span></button>
+      </div>
+    </header>
+    <main id="map" class="paper"></main>
+  </section>
+
+  <!-- LESSON -->
+  <section id="lesson" class="screen" aria-label="שיעור">
+    <header class="bar">
+      <button class="icon-btn on-blue" id="lsBack" aria-label="חזרה למפה"><svg class="ic"><use href="#i-chev"/></svg></button>
+      <div class="bar-t"><span id="lsKicker">שיעור</span><h2 id="lsTitle"></h2></div>
+    </header>
+    <div class="ls-body paper" id="lsBody"></div>
+    <footer class="dock"><button class="btn primary big" id="lsGo">יאללה, לתרגול</button></footer>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="screen" aria-label="משחק">
+    <header class="pbar">
+      <button class="icon-btn" id="btnQuit" aria-label="יציאה מהשלב"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+      <div class="hearts" id="hearts" aria-label="לבבות"></div>
+    </header>
+    <div class="sub">
+      <button class="chip-btn" id="btnPeek"><svg class="ic"><use href="#i-book"/></svg>החוק</button>
+      <span class="combo" id="combo"></span>
+      <span class="score" id="score"><b id="scoreN">0</b> נק'</span>
+    </div>
+    <div class="timer" id="timer"><i></i></div>
+    <div class="stage">
+      <div class="card-wrap">
+        <div class="mascot" id="mascot"></div>
+        <div class="card" id="card">
+          <div class="qtype" id="qType"></div>
+          <div class="qtext" id="qText" dir="ltr"></div>
+          <div class="qhe" id="qHe"></div>
+        </div>
+      </div>
+      <div class="answers" id="answers"></div>
+    </div>
+    <div class="fb" id="fb" aria-live="polite">
+      <div class="fb-head">
+        <span class="fb-badge" id="fbBadge"></span>
+        <h3 id="fbTitle"></h3>
+        <button class="icon-btn say" id="fbSay" aria-label="השמע את המשפט"><svg class="ic"><use href="#i-speaker"/></svg></button>
+      </div>
+      <div class="fb-ans" id="fbAns" dir="ltr"></div>
+      <p class="fb-ex" id="fbEx"></p>
+      <button class="btn big" id="fbNext">המשך</button>
+    </div>
+    <div class="flash" id="flash"></div>
+  </section>
+
+  <!-- MODALS -->
+  <div class="modal-wrap" id="nodeSheet"><div class="sheet" role="dialog" aria-modal="true" id="sheetBody"></div></div>
+  <div class="modal-wrap" id="peek"><div class="sheet tall" role="dialog" aria-modal="true"><div class="sheet-top"><h3 id="peekTitle"></h3><button class="icon-btn" data-close aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="peekBody" class="peek-body"></div></div></div>
+  <div class="modal-wrap center" id="result"><div class="dialog result" role="dialog" aria-modal="true" id="resultBody"></div></div>
+  <div class="modal-wrap center" id="dlg"><div class="dialog" role="alertdialog" aria-modal="true"><h3 id="dlgTitle"></h3><p id="dlgText"></p><div class="dlg-btns"><button class="btn" id="dlgNo"></button><button class="btn bad" id="dlgYes"></button></div></div></div>
+  <div class="modal-wrap" id="settings">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-top"><h3>הגדרות</h3><button class="icon-btn" data-close aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <label class="sw"><span><b>צלילים</b><small>צליל קצר לתשובה נכונה ושגויה</small></span><input type="checkbox" id="optSound"><i></i></label>
+      <label class="sw"><span><b>לפתוח את כל השלבים</b><small>לקפוץ ישר לנושא שמעניין אותך</small></span><input type="checkbox" id="optUnlock"><i></i></label>
+      <div class="help">
+        <b>להוספה למסך הבית בטלפון</b>
+        <p>אנדרואיד (Chrome): תפריט ⋮ ואז "הוספה למסך הבית".<br>אייפון (Safari): כפתור השיתוף ואז "הוסף למסך הבית".</p>
+        <button class="btn primary big" id="btnInstall" hidden>התקן כאפליקציה</button>
+      </div>
+      <button class="btn ghost-bad big" id="btnReset">איפוס כל ההתקדמות</button>
+      <p class="fine">ההתקדמות נשמרת רק בדפדפן הזה, בלי משתמש ובלי הרשמה.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</div>
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
