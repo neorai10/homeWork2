@@ -68,28 +68,65 @@ function streakNow() {
 }
 
 /* ---------- sound (synthesised, no files) ---------- */
-let AC = null;
+let AC = null, OUT = null, silentEl = null, unlocked = false;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function ac() {
-  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { AC = new C(); } catch (e) { return null; } }
-  if (AC.state === 'suspended') AC.resume().catch(() => {});
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try {
+      AC = new C();
+      const comp = AC.createDynamicsCompressor(); comp.connect(AC.destination);   // louder on phone speakers without clipping
+      OUT = AC.createGain(); OUT.gain.value = 0.9; OUT.connect(comp);
+    } catch (e) { AC = null; return null; }
+  }
+  if (AC.state !== 'running') AC.resume().catch(() => {});   // 'suspended', or 'interrupted' on iPhone after locking the screen
   return AC;
 }
-function tone(f, t0, dur, type = 'triangle', vol = 0.16) {
+function silentWav() {   // 0.1 s of silence, made here so no sound file is needed
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+/* Phones only allow sound from inside a tap, so every tap wakes the audio.
+   On iPhone, Web Audio is muted by the silent switch: asking for the "playback" audio session
+   (or, on older iOS, keeping a silent <audio> element playing) lets the game sounds through. */
+function unlockAudio() {
+  if (!P.sound) return;
+  const a = ac(); if (!a) return;
+  if (!unlocked) {
+    unlocked = true;
+    try { const s = a.createBufferSource(); s.buffer = a.createBuffer(1, 1, 22050); s.connect(a.destination); s.start(0); } catch (e) { /* ignore */ }
+  }
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { /* not supported */ }
+  if (isIOS && !navigator.audioSession && !document.hidden) {
+    try {
+      if (!silentEl) { silentEl = new Audio(silentWav()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); silentEl.setAttribute('x-webkit-airplay', 'deny'); }
+      if (silentEl.paused) silentEl.play().catch(() => {});
+    } catch (e) { /* ignore */ }
+  }
+}
+['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (document.hidden && silentEl) silentEl.pause(); });
+function tone(f, t0, dur, type = 'triangle', vol = 0.3) {
   const a = ac(); if (!a) return;
   const t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t);
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.03);
+  o.connect(g); g.connect(OUT); o.start(t); o.stop(t + dur + 0.03);
 }
+/* phone speakers hardly play anything under ~300 Hz, so the low "wrong" sounds use buzzy waves with audible overtones */
 const SFX = {
-  ok: () => { tone(660, 0, 0.12); tone(990, 0.09, 0.2); },
-  bad: () => { tone(200, 0, 0.22, 'sawtooth', 0.07); tone(150, 0.1, 0.3, 'sawtooth', 0.06); },
-  tap: () => tone(560, 0, 0.05, 'square', 0.035),
-  combo: () => [784, 988, 1175].forEach((f, i) => tone(f, i * 0.06, 0.12)),
-  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.28)),
-  lose: () => [392, 330, 262].forEach((f, i) => tone(f, i * 0.2, 0.38, 'sine', 0.13)),
-  star: k => tone(880 + k * 220, 0, 0.18),
-  stamp: () => tone(90, 0, 0.25, 'square', 0.12)
+  ok: () => { tone(660, 0, 0.13); tone(990, 0.09, 0.22); },
+  bad: () => { tone(330, 0, 0.18, 'sawtooth', 0.2); tone(247, 0.12, 0.3, 'sawtooth', 0.2); },
+  tap: () => tone(700, 0, 0.05, 'square', 0.07),
+  combo: () => [784, 988, 1175].forEach((f, i) => tone(f, i * 0.06, 0.13)),
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3)),
+  lose: () => [440, 370, 294].forEach((f, i) => tone(f, i * 0.2, 0.38, 'triangle', 0.32)),
+  star: k => tone(880 + k * 220, 0, 0.2),
+  stamp: () => { tone(196, 0, 0.22, 'square', 0.22); tone(392, 0, 0.12, 'square', 0.1); }
 };
 const sfx = (n, ...a) => { if (P.sound) try { SFX[n](...a); } catch (e) { /* audio blocked */ } };
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* no vibration */ } };
@@ -101,16 +138,22 @@ if (canSpeak) {
   const getV = () => { voices = speechSynthesis.getVoices(); };
   getV(); try { speechSynthesis.addEventListener('voiceschanged', getV); } catch (e) { /* old browser */ }
 }
+let utter = null;   // keep a reference: some browsers drop an utterance that gets garbage-collected mid-sentence
 function speak(text) {
-  if (!canSpeak) return;
+  if (!canSpeak) { toast('הדפדפן הזה לא יודע להקריא'); return; }
   try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(plain(text).replace(/^A: |B: /g, ''));
-    u.lang = 'en-US'; u.rate = 0.92;
+    unlockAudio();
+    const s = window.speechSynthesis;
+    if (!voices.length) voices = s.getVoices();
+    const u = utter = new SpeechSynthesisUtterance(plain(text).replace(/^A: |B: /g, ''));
+    u.lang = 'en-US'; u.rate = 0.92; u.volume = 1;
     const v = voices.find(v => /^en[-_]US/i.test(v.lang) && /google|samantha|natural/i.test(v.name)) || voices.find(v => /^en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
     if (v) u.voice = v;
-    speechSynthesis.speak(u);
-  } catch (e) { /* speech unavailable */ }
+    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') toast('הטלפון לא הצליח להקריא באנגלית'); };
+    // cancelling and speaking in the same moment makes some phones drop the new sentence
+    if (s.speaking || s.pending) { s.cancel(); setTimeout(() => s.speak(u), 80); } else s.speak(u);
+    if (s.paused) s.resume();
+  } catch (e) { toast('הטלפון לא הצליח להקריא באנגלית'); }
 }
 
 /* ---------- confetti ---------- */
