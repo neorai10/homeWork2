@@ -5,6 +5,7 @@
      tf = is it correct?: ok = true/false, fix = the corrected sentence when ok is false.
      o  = order the words: a = the answer, alt = other accepted orders.
    he = Hebrew translation (optional), x = Hebrew explanation.
+   Questions are only ever added at the end of a list: a question's id is its position, and saved progress uses it.
    In Hebrew text *...* marks English words. In lesson examples [...] marks the highlighted part. */
 window.GQ_DATA = {
 chapters: [
@@ -17,7 +18,7 @@ levels: {
 
 be: {
   name: `am / is / are`, en: `The verb "to be"`,
-  desc: `בעברית אומרים "אני שמח". באנגלית חייבים פועל: I am happy.`,
+  desc: `בעברית אומרים "אני שמח". באנגלית חייבים פועל: *I am happy*.`,
   lesson: {
     title: `am / is / are: "להיות" בהווה`,
     intro: `בעברית אין צורך בפועל "להיות" בהווה ("הוא מורה"). באנגלית אי אפשר בלעדיו: לכל משפט צריך פועל, ולכן מוסיפים *am / is / are*.`,
@@ -48,13 +49,31 @@ be: {
     { t: `o`, a: `Is your brother at home?`, he: `אחיך בבית?`, x: `בשאלה *is* עובר לתחילת המשפט: *Is* + נושא + המשך.` },
     { t: `c`, q: `Tom and I ___ in the same class.`, o: [`are`, `am`, `is`], he: `תום ואני באותה כיתה.`, x: `*Tom and I* = אנחנו (*we*), ולכן *are*. לא *am*, כי *I* הוא רק חלק מהנושא.` },
     { t: `f`, q: `I is a student.`, bad: `is`, fix: `am`, he: `אני סטודנט.`, x: `עם *I* רק *am*: *I am a student*.` },
-    { t: `o`, a: `They are not at school today.`, he: `הם לא בבית הספר היום.`, x: `בשלילה *not* בא מיד אחרי *are*.` }
+    { t: `o`, a: `They are not at school today.`, he: `הם לא בבית הספר היום.`, x: `בשלילה *not* בא מיד אחרי *are*.` },
+    { t: `c`, q: `The weather ___ really nice today.`, o: [`is`, `are`, `am`], he: `מזג האוויר ממש נעים היום.`, x: `*The weather* זה דבר אחד (= *it*), ולכן *is*.` },
+    { t: `c`, q: `My cousins ___ from Eilat.`, o: [`are`, `is`, `am`], he: `בני הדודים שלי מאילת.`, x: `*My cousins* זה רבים (= *they*), ולכן *are*.` },
+    { t: `c`, q: `___ your teacher from England?`, o: [`Is`, `Are`, `Am`], he: `המורה שלך מאנגליה?`, x: `שאלה על אדם אחד (*your teacher* = *he / she*) נפתחת ב-*Is*.` },
+    { t: `c`, q: `I ___ not a morning person.`, o: [`am`, `is`, `are`], he: `אני לא טיפוס של בוקר.`, x: `עם *I* תמיד *am*, גם בשלילה: *I am not* (או *I'm not*).` },
+    { t: `c`, q: `These shoes ___ too small for me.`, o: [`are`, `is`, `am`], he: `הנעליים האלה קטנות לי מדי.`, x: `*These shoes* זה רבים, ולכן *are*.` },
+    { t: `c`, q: `Where ___ my keys?`, o: [`are`, `is`, `am`], he: `איפה המפתחות שלי?`, x: `*my keys* זה רבים, ולכן *are*. בשאלה הפועל בא לפני הנושא: *Where are my keys?*` },
+    { t: `c`, q: `My dog ___ very friendly.`, o: [`is`, `are`, `am`], he: `הכלב שלי מאוד ידידותי.`, x: `*My dog* = *it*, ולכן *is*.` },
+    { t: `c`, q: `You ___ right, and I am wrong.`, o: [`are`, `is`, `am`], he: `אתה צודק ואני טועה.`, x: `*You* תמיד הולך עם *are*, גם כשמדברים אל אדם אחד.` },
+    { t: `c`, q: `Mr. Cohen ___ our new neighbor.`, o: [`is`, `are`, `am`], he: `מר כהן הוא השכן החדש שלנו.`, x: `*Mr. Cohen* = *he*, ולכן *is*. את המילה "הוא" שבעברית מחליף באנגלית *is*.` },
+    { t: `c`, q: `Maya and Noa ___ sisters.`, o: [`are`, `is`, `am`], he: `מאיה ונועה אחיות.`, x: `שתי בנות = *they*, ולכן *are*.` },
+    { t: `tf`, q: `The movie is very long.`, ok: true, he: `הסרט מאוד ארוך.`, x: `*The movie* = *it*, ולכן *is*. המשפט תקין.` },
+    { t: `tf`, q: `My friends very funny.`, ok: false, fix: `My friends are very funny.`, x: `חסר פועל! בעברית "החברים שלי מצחיקים", אבל באנגלית חייבים *are*.` },
+    { t: `tf`, q: `Am I late?`, ok: true, he: `אני מאחר?`, x: `שאלה עם *I*: מקדימים את *am*: *Am I late?* המשפט תקין.` },
+    { t: `tf`, q: `He are my best friend.`, ok: false, fix: `He is my best friend.`, x: `*He* הולך עם *is*, לא עם *are*.` },
+    { t: `f`, q: `The pizza are delicious.`, bad: `are`, fix: `is`, he: `הפיצה טעימה.`, x: `*The pizza* זה דבר אחד (= *it*), ולכן *is*.` },
+    { t: `f`, q: `We is ready to go.`, bad: `is`, fix: `are`, he: `אנחנו מוכנים לצאת.`, x: `*We* הולך עם *are*.` },
+    { t: `o`, a: `Are your parents at home?`, he: `ההורים שלך בבית?`, x: `בשאלה *are* עובר לתחילת המשפט: *Are* + *your parents* + המשך.` },
+    { t: `o`, a: `The museum is not open on Sundays.`, he: `המוזיאון לא פתוח בימי ראשון.`, x: `בשלילה *not* בא מיד אחרי *is*.` }
   ]
 },
 
 ps: {
   name: `הווה פשוט`, en: `Present Simple`,
-  desc: `הרגלים ועובדות. ה-s של he/she/it, ו-do/does בשאלה ובשלילה.`,
+  desc: `הרגלים ועובדות. ה-*s* של *he/she/it*, ו-*do/does* בשאלה ובשלילה.`,
   lesson: {
     title: `Present Simple: הווה פשוט`,
     intro: `משתמשים בו לדברים שקורים באופן קבוע, להרגלים ולעובדות: *I work every day*, *Water boils at 100 degrees*.`,
@@ -85,13 +104,31 @@ ps: {
     { t: `o`, a: `Where does your father work?`, he: `איפה אבא שלך עובד?`, x: `מבנה השאלה: מילת שאלה, *does*, נושא, ופועל בסיסי.` },
     { t: `tf`, q: `He not eat meat.`, ok: false, fix: `He doesn't eat meat.`, x: `בהווה פשוט צריך פועל עזר לשלילה: *doesn't* ואחריו פועל בסיסי.` },
     { t: `c`, q: `Water ___ at 100 degrees.`, o: [`boils`, `boil`, `is boil`], he: `מים רותחים ב-100 מעלות.`, x: `עובדה מדעית, ולכן הווה פשוט. *Water* = *it*, ולכן *boils*.` },
-    { t: `f`, q: `Dan watch TV every evening.`, bad: `watch`, fix: `watches`, he: `דן צופה בטלוויזיה כל ערב.`, x: `*Dan* = *he*, ו-*watch* נגמר ב-*ch*, ולכן *watches*.` }
+    { t: `f`, q: `Dan watch TV every evening.`, bad: `watch`, fix: `watches`, he: `דן צופה בטלוויזיה כל ערב.`, x: `*Dan* = *he*, ו-*watch* נגמר ב-*ch*, ולכן *watches*.` },
+    { t: `c`, q: `My father ___ the newspaper every morning.`, o: [`reads`, `read`, `reading`], he: `אבא שלי קורא עיתון כל בוקר.`, x: `*My father* = *he*, ולכן מוסיפים *s*: *reads*.` },
+    { t: `c`, q: `They ___ in a small village.`, o: [`live`, `lives`, `living`], he: `הם גרים בכפר קטן.`, x: `עם *they* הפועל נשאר בסיסי, בלי *s*.` },
+    { t: `c`, q: `She ___ her homework after dinner.`, o: [`does`, `do`, `dos`], he: `היא מכינה שיעורי בית אחרי ארוחת הערב.`, x: `*do* נגמר ב-*o*, ולכן עם *she* הוא מקבל *es*: *does*.` },
+    { t: `c`, q: `___ you speak Russian?`, o: [`Do`, `Does`, `Are`], he: `אתה מדבר רוסית?`, x: `שאלה בהווה פשוט עם *you*: *Do* + נושא + פועל בסיסי.` },
+    { t: `c`, q: `My cat ___ like fish.`, o: [`doesn't`, `don't`, `isn't`], he: `החתול שלי לא אוהב דגים.`, x: `*My cat* = *it*, ולכן *doesn't*, ואחריו *like* בצורת בסיס.` },
+    { t: `c`, q: `He ___ hard for every test.`, o: [`studies`, `studys`, `study`], he: `הוא לומד קשה לכל מבחן.`, x: `*study* נגמר בעיצור ואחריו *y*, ולכן ה-*y* הופך ל-*ies*: *studies*.` },
+    { t: `c`, q: `The shop ___ at 9 o'clock.`, o: [`opens`, `open`, `opening`], he: `החנות נפתחת בשעה 9.`, x: `*The shop* = *it*, ולכן *opens*.` },
+    { t: `c`, q: `How often ___ she go to the gym?`, o: [`does`, `do`, `is`], he: `כמה פעמים היא הולכת לחדר כושר?`, x: `שאלה עם *she*: *does*, ואחריו *go* בצורת בסיס.` },
+    { t: `c`, q: `We ___ eat meat on weekdays.`, o: [`don't`, `doesn't`, `not`], he: `אנחנו לא אוכלים בשר באמצע השבוע.`, x: `עם *we* השלילה היא *don't*. אי אפשר רק *not* בלי פועל עזר.` },
+    { t: `c`, q: `My brother ___ his car every Friday.`, o: [`washes`, `washs`, `wash`], he: `אחי שוטף את המכונית שלו כל יום שישי.`, x: `*wash* נגמר ב-*sh*, ולכן מקבל *es*: *washes*.` },
+    { t: `tf`, q: `My grandmother bakes a cake every Friday.`, ok: true, he: `סבתא שלי אופה עוגה כל יום שישי.`, x: `*My grandmother* = *she*, ולכן *bakes*. המשפט תקין.` },
+    { t: `tf`, q: `Does he works in a bank?`, ok: false, fix: `Does he work in a bank?`, x: `אחרי *Does* הפועל חוזר לבסיס: *work*, לא *works*.` },
+    { t: `tf`, q: `I doesn't know her name.`, ok: false, fix: `I don't know her name.`, x: `עם *I* אומרים *don't*. את *doesn't* שומרים ל-*he / she / it*.` },
+    { t: `tf`, q: `The children go to bed at eight.`, ok: true, he: `הילדים הולכים לישון בשמונה.`, x: `*The children* זה רבים, ולכן *go* בלי *s*. המשפט תקין.` },
+    { t: `f`, q: `My sister speak three languages.`, bad: `speak`, fix: `speaks`, he: `אחותי מדברת שלוש שפות.`, x: `*My sister* = *she*, ולכן *speaks*.` },
+    { t: `f`, q: `She doesn't plays the piano.`, bad: `plays`, fix: `play`, he: `היא לא מנגנת בפסנתר.`, x: `אחרי *doesn't* בא פועל בסיסי: *play*.` },
+    { t: `o`, a: `What time does the film start?`, he: `באיזו שעה הסרט מתחיל?`, x: `מילת שאלה, ואז *does*, נושא ופועל בסיסי: *start*.` },
+    { t: `o`, a: `My parents do not drink coffee.`, he: `ההורים שלי לא שותים קפה.`, x: `בשלילה: *do not* ואחריו פועל בסיסי.` }
   ]
 },
 
 pp: {
   name: `הווה מתמשך`, en: `Present Progressive`,
-  desc: `מה קורה עכשיו: am/is/are + ing. ומתי לא משתמשים בו.`,
+  desc: `מה קורה עכשיו: *am/is/are + ing*. ומתי לא משתמשים בו.`,
   lesson: {
     title: `Present Progressive: מה קורה עכשיו`,
     intro: `לפעולה שקורית ממש עכשיו, או בתקופה הזאת: *I am reading*, *She is working from home this week*.`,
@@ -122,13 +159,31 @@ pp: {
     { t: `o`, a: `Why are you laughing?`, he: `למה אתה צוחק?`, x: `מילת שאלה, *are*, נושא, ופועל עם *ing*.` },
     { t: `c`, q: `I ___ what you mean.`, o: [`understand`, `am understanding`, `understanding`], he: `אני מבין למה אתה מתכוון.`, x: `*understand* הוא פועל מצב, ולכן הווה פשוט: *I understand*.` },
     { t: `f`, q: `She is write an email now.`, bad: `write`, fix: `writing`, he: `היא כותבת מייל עכשיו.`, x: `אחרי *is* צריך פועל עם *ing*: *is writing* (ה-*e* נופלת).` },
-    { t: `c`, q: `We ___ for the bus at the moment.`, o: [`are waiting`, `wait`, `waits`], he: `אנחנו מחכים לאוטובוס כרגע.`, x: `*at the moment*, ולכן הווה מתמשך: *are waiting*.` }
+    { t: `c`, q: `We ___ for the bus at the moment.`, o: [`are waiting`, `wait`, `waits`], he: `אנחנו מחכים לאוטובוס כרגע.`, x: `*at the moment*, ולכן הווה מתמשך: *are waiting*.` },
+    { t: `c`, q: `Be quiet! The baby ___.`, o: [`is sleeping`, `sleeps`, `sleeping`], he: `שקט! התינוק ישן.`, x: `*Be quiet!* מראה שזה קורה עכשיו: *is* + *sleeping*.` },
+    { t: `c`, q: `Listen! The birds ___.`, o: [`are singing`, `sing`, `singing`], he: `תקשיב! הציפורים שרות.`, x: `*Listen!* = עכשיו. *The birds* זה רבים, ולכן *are singing*.` },
+    { t: `c`, q: `My mom ___ on the phone at the moment.`, o: [`is talking`, `talks`, `talking`], he: `אמא שלי מדברת בטלפון כרגע.`, x: `*at the moment* = עכשיו, ולכן הווה מתמשך: *is talking*.` },
+    { t: `c`, q: `I'm ___ a cake for Dad's birthday.`, o: [`making`, `makeing`, `make`], he: `אני מכין עוגה ליום ההולדת של אבא.`, x: `ב-*make* ה-*e* נופלת לפני *ing*: *making*.` },
+    { t: `c`, q: `Why ___ she crying?`, o: [`is`, `does`, `are`], he: `למה היא בוכה?`, x: `הווה מתמשך בשאלה: *is* + *she* + *crying*. לא *does*.` },
+    { t: `c`, q: `We ___ TV right now.`, o: [`aren't watching`, `don't watching`, `not watching`], he: `אנחנו לא צופים בטלוויזיה עכשיו.`, x: `שלילה בהווה מתמשך: *aren't* + פועל עם *ing*.` },
+    { t: `c`, q: `He ___ the bus to work every day.`, o: [`takes`, `is taking`, `taking`], he: `הוא נוסע באוטובוס לעבודה כל יום.`, x: `*every day* = הרגל, ולכן הווה פשוט: *takes*.` },
+    { t: `c`, q: `The dog is ___ in the sun.`, o: [`lying`, `lieing`, `lie`], he: `הכלב שוכב בשמש.`, x: `*lie* הופך ל-*lying*: לפני *ing* ה-*ie* מתחלף ב-*y*.` },
+    { t: `c`, q: `I ___ a new phone. Mine is broken.`, o: [`need`, `am needing`, `needing`], he: `אני צריך טלפון חדש. שלי שבור.`, x: `*need* הוא פועל מצב, ולכן לא בא עם *ing*: *I need*.` },
+    { t: `c`, q: `Look! The children ___ in the rain.`, o: [`are dancing`, `dance`, `is dancing`], he: `תראה! הילדים רוקדים בגשם.`, x: `*The children* זה רבים, ולכן *are dancing*.` },
+    { t: `tf`, q: `She is running in the park now.`, ok: true, he: `היא רצה בפארק עכשיו.`, x: `*run* מכפיל את ה-*n*: *running*. המשפט תקין.` },
+    { t: `tf`, q: `I am wanting a glass of water.`, ok: false, fix: `I want a glass of water.`, x: `*want* הוא פועל מצב, ולכן אין *ing*: *I want*.` },
+    { t: `tf`, q: `They are studying for the exam at the moment.`, ok: true, he: `הם לומדים למבחן כרגע.`, x: `*at the moment* + *are studying*. המשפט תקין.` },
+    { t: `tf`, q: `He playing computer games now.`, ok: false, fix: `He is playing computer games now.`, x: `חסר *is*! בהווה מתמשך צריך *am / is / are* לפני הפועל עם *ing*.` },
+    { t: `f`, q: `Where are you go now?`, bad: `go`, fix: `going`, he: `לאן אתה הולך עכשיו?`, x: `אחרי *are* בהווה מתמשך בא פועל עם *ing*: *going*.` },
+    { t: `f`, q: `I am siting next to the window.`, bad: `siting`, fix: `sitting`, he: `אני יושב ליד החלון.`, x: `*sit* מכפיל את ה-*t*: *sitting*.` },
+    { t: `o`, a: `Is it raining outside?`, he: `יורד גשם בחוץ?`, x: `בשאלה *is* עובר להתחלה: *Is* + *it* + *raining*.` },
+    { t: `o`, a: `My brother is not working today.`, he: `אחי לא עובד היום.`, x: `בשלילה *not* בא אחרי *is*, ואחריו פועל עם *ing*.` }
   ]
 },
 
 art: {
   name: `a / an / the`, en: `Articles`,
-  desc: `מתי a, מתי an, מתי the, ומתי בלי כלום.`,
+  desc: `מתי *a*, מתי *an*, מתי *the*, ומתי בלי כלום.`,
   lesson: {
     title: `a / an / the: יידוע וסתמי`,
     intro: `בעברית יש רק ה' הידיעה. באנגלית יש גם מילה למשהו לא מיודע: *a / an* (בערך "אחד, כלשהו").`,
@@ -159,13 +214,31 @@ art: {
     { t: `tf`, q: `An umbrella is useful when it rains.`, ok: true, he: `מטרייה שימושית כשיורד גשם.`, x: `*umbrella* מתחיל בצליל תנועה, ולכן *an*. תקין.` },
     { t: `f`, q: `He bought an new car.`, bad: `an`, fix: `a`, he: `הוא קנה מכונית חדשה.`, x: `מסתכלים על המילה שבאה מיד אחרי: *new* מתחיל בעיצור, ולכן *a new car*.` },
     { t: `c`, q: `___ sun is very hot today.`, o: [`The`, `A`, `—`], he: `השמש חמה מאוד היום.`, x: `יש רק שמש אחת, ולכן *The sun*.` },
-    { t: `o`, a: `She is an honest person.`, he: `היא אדם ישר.`, x: `ב-*honest* ה-*h* שקטה, ולכן *an honest*.` }
+    { t: `o`, a: `She is an honest person.`, he: `היא אדם ישר.`, x: `ב-*honest* ה-*h* שקטה, ולכן *an honest*.` },
+    { t: `c`, q: `She wants to be ___ actress.`, o: [`an`, `a`, `the`], he: `היא רוצה להיות שחקנית.`, x: `*actress* מתחילה בצליל של תנועה, ולכן *an*. מקצוע תמיד בא עם *a / an*.` },
+    { t: `c`, q: `I need ___ new pair of shoes.`, o: [`a`, `an`, `the`], he: `אני צריך זוג נעליים חדש.`, x: `*new* מתחיל בעיצור, ולכן *a*. מה שקובע זו המילה שמיד אחרי המילית.` },
+    { t: `c`, q: `My brother is studying at ___ university in Haifa.`, o: [`a`, `an`, `—`], he: `אחי לומד באוניברסיטה בחיפה.`, x: `*university* נשמעת "יוּ", צליל של עיצור, ולכן *a* (לא *an*).` },
+    { t: `c`, q: `Can you close ___ door, please?`, o: [`the`, `a`, `an`], he: `אתה יכול לסגור את הדלת, בבקשה?`, x: `מדובר בדלת מסוימת שכולם יודעים איזו, ולכן *the*.` },
+    { t: `c`, q: `She drinks ___ milk every day.`, o: [`—`, `a`, `an`], he: `היא שותה חלב כל יום.`, x: `*milk* זה דבר שלא סופרים, ומדברים עליו באופן כללי, ולכן בלי מילית.` },
+    { t: `c`, q: `There is ___ egg in the fridge.`, o: [`an`, `a`, `—`], he: `יש ביצה במקרר.`, x: `*egg* מתחילה בתנועה, ולכן *an*.` },
+    { t: `c`, q: `We stayed at a hotel. ___ hotel was very clean.`, o: [`The`, `A`, `An`], he: `נשארנו במלון. המלון היה מאוד נקי.`, x: `בפעם הראשונה *a hotel*. בפעם השנייה כבר יודעים איזה מלון, ולכן *The*.` },
+    { t: `c`, q: `I'll be back in ___ minute.`, o: [`a`, `an`, `the`], he: `אחזור בעוד דקה.`, x: `*minute* מתחיל בעיצור, ולכן *a*.` },
+    { t: `c`, q: `What ___ beautiful day!`, o: [`a`, `an`, `the`], he: `איזה יום יפה!`, x: `בקריאה *What a* + שם עצם ביחיד: *What a beautiful day!* *beautiful* מתחיל בעיצור, ולכן *a*.` },
+    { t: `c`, q: `Paris is ___ capital of France.`, o: [`the`, `a`, `an`], he: `פריז היא בירת צרפת.`, x: `לצרפת יש רק בירה אחת, ולכן *the*.` },
+    { t: `tf`, q: `He is a teacher at my school.`, ok: true, he: `הוא מורה בבית הספר שלי.`, x: `מקצוע בא עם *a*: *a teacher*. המשפט תקין.` },
+    { t: `tf`, q: `I saw a elephant at the zoo.`, ok: false, fix: `I saw an elephant at the zoo.`, x: `*elephant* מתחיל בתנועה, ולכן *an elephant*.` },
+    { t: `tf`, q: `The moon goes around the earth.`, ok: true, he: `הירח מסתובב סביב כדור הארץ.`, x: `יש רק ירח אחד ורק כדור ארץ אחד, ולכן *the*. המשפט תקין.` },
+    { t: `tf`, q: `She gave me an useful tip.`, ok: false, fix: `She gave me a useful tip.`, x: `*useful* נשמע "יוּ", צליל של עיצור, ולכן *a useful tip*.` },
+    { t: `f`, q: `My mother is a architect.`, bad: `a`, fix: `an`, he: `אמא שלי אדריכלית.`, x: `*architect* מתחיל בתנועה, ולכן *an*.` },
+    { t: `f`, q: `I bought a bread at the bakery.`, bad: `a`, fix: ``, he: `קניתי לחם במאפייה.`, x: `*bread* זה דבר שלא סופרים, ולכן אין *a bread*. אומרים *bread* או *some bread*.` },
+    { t: `o`, a: `Is there a bank near here?`, he: `יש בנק קרוב לכאן?`, x: `בנק כלשהו, לא מסוים, ולכן *a bank*. בשאלה *is* בא לפני *there*.` },
+    { t: `o`, a: `I have an idea for a new game.`, he: `יש לי רעיון למשחק חדש.`, x: `*an idea* (מתחיל בתנועה), *a new game* (מתחיל בעיצור).` }
   ]
 },
 
 past: {
   name: `עבר פשוט`, en: `Past Simple`,
-  desc: `ed לפעלים רגילים, צורות מיוחדות לחריגים, ו-was/were.`,
+  desc: `*ed* לפעלים רגילים, צורות מיוחדות לחריגים, ו-*was/were*.`,
   lesson: {
     title: `Past Simple: עבר פשוט`,
     intro: `לפעולה שהתחילה והסתיימה בעבר. מילים שמרמזות עליו: *yesterday, last week, in 2010, ago*.`,
@@ -195,13 +268,31 @@ past: {
     { t: `c`, q: `My grandfather ___ in 2015.`, o: [`died`, `dead`, `dies`], he: `סבא שלי נפטר ב-2015.`, x: `*died* הוא פועל ("מת"). *dead* הוא תואר ("מת", במצב). כאן צריך פועל בעבר.` },
     { t: `o`, a: `I had a strange dream last night.`, alt: [`Last night I had a strange dream.`], he: `היה לי חלום מוזר אתמול בלילה.`, x: `*have* ← *had*. ביטוי הזמן (*last night*) בא בדרך כלל בסוף, או בהתחלה.` },
     { t: `c`, q: `She ___ English at university.`, o: [`studied`, `studyed`, `studys`], he: `היא למדה אנגלית באוניברסיטה.`, x: `עיצור ואחריו *y* הופך ל-*ied*: *study* ← *studied*.` },
-    { t: `tf`, q: `It was cold, so we stayed at home.`, ok: true, he: `היה קר, אז נשארנו בבית.`, x: `*It* הולך עם *was*. *stay* ← *stayed* (תנועה ואחריה *y*: מוסיפים רק *ed*). תקין.` }
+    { t: `tf`, q: `It was cold, so we stayed at home.`, ok: true, he: `היה קר, אז נשארנו בבית.`, x: `*It* הולך עם *was*. *stay* ← *stayed* (תנועה ואחריה *y*: מוסיפים רק *ed*). תקין.` },
+    { t: `c`, q: `Last summer we ___ to Greece.`, o: [`flew`, `flied`, `fly`], he: `בקיץ שעבר טסנו ליוון.`, x: `*fly* הוא פועל חריג: בעבר *flew*.` },
+    { t: `c`, q: `Yesterday she ___ a letter to her grandmother.`, o: [`wrote`, `writed`, `write`], he: `אתמול היא כתבה מכתב לסבתא שלה.`, x: `*write* הוא פועל חריג: בעבר *wrote*.` },
+    { t: `c`, q: `I ___ my homework an hour ago.`, o: [`finished`, `finish`, `finishs`], he: `סיימתי את שיעורי הבית לפני שעה.`, x: `*ago* = עבר. פועל רגיל מקבל *ed*: *finished*.` },
+    { t: `c`, q: `The weather ___ terrible last weekend.`, o: [`was`, `were`, `is`], he: `מזג האוויר היה נוראי בסוף השבוע שעבר.`, x: `*The weather* = *it*, ובעבר *was*.` },
+    { t: `c`, q: `My friends ___ very tired after the trip.`, o: [`were`, `was`, `are`], he: `החברים שלי היו מאוד עייפים אחרי הטיול.`, x: `*My friends* זה רבים, ובעבר *were*.` },
+    { t: `c`, q: `He ___ his phone on the bus yesterday.`, o: [`left`, `leaved`, `leaves`], he: `הוא שכח את הטלפון שלו באוטובוס אתמול.`, x: `*leave* הוא פועל חריג: בעבר *left*.` },
+    { t: `c`, q: `We ___ a great time at the party last night.`, o: [`had`, `haved`, `have`], he: `היה לנו כיף גדול במסיבה אתמול בלילה.`, x: `*have* הוא פועל חריג: בעבר *had*.` },
+    { t: `c`, q: `In 2010, my family ___ to Haifa.`, o: [`moved`, `moves`, `moveed`], he: `ב-2010 המשפחה שלי עברה לחיפה.`, x: `*move* כבר נגמר ב-*e*, אז מוסיפים רק *d*: *moved*.` },
+    { t: `c`, q: `Last year she ___ me a nice gift for my birthday.`, o: [`gave`, `gived`, `give`], he: `בשנה שעברה היא נתנה לי מתנה יפה ליום ההולדת.`, x: `*give* הוא פועל חריג: בעבר *gave*.` },
+    { t: `c`, q: `The baby ___ all night, so we didn't sleep.`, o: [`cried`, `cryed`, `cries`], he: `התינוק בכה כל הלילה, אז לא ישנו.`, x: `עיצור ואחריו *y*: ה-*y* הופך ל-*ied*: *cried*.` },
+    { t: `tf`, q: `We swimmed in the lake.`, ok: false, fix: `We swam in the lake.`, x: `*swim* הוא פועל חריג: בעבר *swam*, לא *swimmed*.` },
+    { t: `tf`, q: `I met my best friend in first grade.`, ok: true, he: `הכרתי את החבר הכי טוב שלי בכיתה א׳.`, x: `*meet* הוא פועל חריג: בעבר *met*. המשפט תקין.` },
+    { t: `tf`, q: `They plaied football after school.`, ok: false, fix: `They played football after school.`, x: `כש-*y* באה אחרי תנועה (*a*), פשוט מוסיפים *ed*: *played*.` },
+    { t: `tf`, q: `You was right about the weather.`, ok: false, fix: `You were right about the weather.`, x: `*you* הולך עם *were*, גם כשמדברים אל אדם אחד.` },
+    { t: `f`, q: `He catched the ball with one hand.`, bad: `catched`, fix: `caught`, he: `הוא תפס את הכדור ביד אחת.`, x: `*catch* הוא פועל חריג: בעבר *caught*.` },
+    { t: `f`, q: `Last night I watch a great movie.`, bad: `watch`, fix: `watched`, he: `אתמול בלילה ראיתי סרט מעולה.`, x: `*Last night* = עבר, ולכן *watched*.` },
+    { t: `o`, a: `We visited my uncle last weekend.`, alt: [`Last weekend we visited my uncle.`], he: `ביקרנו את הדוד שלי בסוף השבוע שעבר.`, x: `פועל רגיל בעבר: *visited*. הזמן בא בסוף המשפט (או בהתחלה).` },
+    { t: `o`, a: `It was a very hot day.`, he: `זה היה יום חם מאוד.`, x: `*It* בעבר: *was*. ו-*very hot* בא לפני שם העצם *day*.` }
   ]
 },
 
 did: {
   name: `did / didn't`, en: `Past: questions & negatives`,
-  desc: `Did you go? I didn't go. אחרי did הפועל חוזר לבסיס.`,
+  desc: `*Did you go? I didn't go.* אחרי *did* הפועל חוזר לבסיס.`,
   lesson: {
     title: `did / didn't: שאלות ושלילה בעבר`,
     intro: `בעבר פשוט, שאלה ושלילה נבנות עם פועל העזר *did*, לכל הגופים.`,
@@ -232,13 +323,31 @@ did: {
     { t: `f`, q: `We didn't went to school on Monday.`, bad: `went`, fix: `go`, he: `לא הלכנו לבית הספר ביום שני.`, x: `אחרי *didn't* בא פועל בסיסי: *didn't go*.` },
     { t: `c`, q: `The test ___ easy.`, o: [`wasn't`, `didn't`, `weren't`], he: `המבחן לא היה קל.`, x: `"לא היה" ואחריו תואר (*easy*), ולכן *wasn't*. *test* ביחיד, ולכן לא *weren't*.` },
     { t: `tf`, q: `Did she call you yesterday?`, ok: true, he: `היא התקשרה אליך אתמול?`, x: `*Did*, *she*, ו-*call* בצורת בסיס. תקין!` },
-    { t: `c`, q: `A: Did you like the movie? B: Yes, I ___.`, o: [`did`, `liked`, `was`], he: `אהבת את הסרט? כן.`, x: `תשובה קצרה חוזרת על פועל העזר: *Yes, I did*.` }
+    { t: `c`, q: `A: Did you like the movie? B: Yes, I ___.`, o: [`did`, `liked`, `was`], he: `אהבת את הסרט? כן.`, x: `תשובה קצרה חוזרת על פועל העזר: *Yes, I did*.` },
+    { t: `c`, q: `___ she call you back yesterday?`, o: [`Did`, `Was`, `Does`], he: `היא חזרה אליך אתמול?`, x: `*yesterday* = עבר. שאלה בעבר: *Did* + נושא + פועל בסיסי.` },
+    { t: `c`, q: `I didn't ___ my keys this morning.`, o: [`find`, `found`, `finding`], he: `לא מצאתי את המפתחות שלי הבוקר.`, x: `אחרי *didn't* בא פועל בסיסי: *find*.` },
+    { t: `c`, q: `Where ___ you go on vacation last year?`, o: [`did`, `were`, `do`], he: `לאן נסעת לחופשה בשנה שעברה?`, x: `מילת שאלה + *did* + נושא + פועל בסיסי (*go*).` },
+    { t: `c`, q: `___ the movie good?`, o: [`Was`, `Did`, `Were`], he: `הסרט היה טוב?`, x: `אין כאן פועל אחר, רק "היה" ותיאור (*good*), ולכן *Was*. *The movie* = *it*.` },
+    { t: `c`, q: `They ___ come to the meeting.`, o: [`didn't`, `weren't`, `wasn't`], he: `הם לא באו לפגישה.`, x: `שלילה בעבר עם פועל (*come*): *didn't* + פועל בסיסי. *weren't* בא רק עם תיאור או עם *ing*.` },
+    { t: `c`, q: `Did you ___ the news?`, o: [`hear`, `heard`, `hears`], he: `שמעת את החדשות?`, x: `אחרי *Did* הפועל חוזר לבסיס: *hear*.` },
+    { t: `c`, q: `I ___ hungry, so I didn't eat.`, o: [`wasn't`, `didn't`, `weren't`], he: `לא הייתי רעב, אז לא אכלתי.`, x: `"לא הייתי" ותיאור (*hungry*) = *wasn't*. עם *I* בעבר: *was*.` },
+    { t: `c`, q: `What ___ he say to you yesterday?`, o: [`did`, `was`, `does`], he: `מה הוא אמר לך אתמול?`, x: `שאלה בעבר: *did* + *he* + *say* (בסיס).` },
+    { t: `c`, q: `A: Did they win the game? B: No, they ___.`, o: [`didn't`, `don't`, `weren't`], he: `א: הם ניצחו במשחק? ב: לא.`, x: `תשובה קצרה לשאלה עם *Did*: *No, they didn't.*` },
+    { t: `c`, q: `___ your parents at the wedding?`, o: [`Were`, `Did`, `Was`], he: `ההורים שלך היו בחתונה?`, x: `"היו" ומקום, בלי פועל אחר: *were*. *your parents* זה רבים.` },
+    { t: `tf`, q: `Did you enjoyed the concert?`, ok: false, fix: `Did you enjoy the concert?`, x: `אחרי *Did* בא פועל בסיסי: *enjoy*, לא *enjoyed*.` },
+    { t: `tf`, q: `She didn't understand the question.`, ok: true, he: `היא לא הבינה את השאלה.`, x: `*didn't* + *understand* בצורת בסיס. המשפט תקין.` },
+    { t: `tf`, q: `Did he was at school yesterday?`, ok: false, fix: `Was he at school yesterday?`, x: `עם *was / were* לא משתמשים ב-*did*: *Was he at school?*` },
+    { t: `tf`, q: `We weren't at home last night.`, ok: true, he: `לא היינו בבית אתמול בלילה.`, x: `*We* + *weren't* + מקום. בלי *did*, כי אין פועל אחר. המשפט תקין.` },
+    { t: `f`, q: `He didn't ate breakfast today.`, bad: `ate`, fix: `eat`, he: `הוא לא אכל ארוחת בוקר היום.`, x: `אחרי *didn't* בא פועל בסיסי: *eat*.` },
+    { t: `f`, q: `Did she bought a new dress?`, bad: `bought`, fix: `buy`, he: `היא קנתה שמלה חדשה?`, x: `הזמן עבר ל-*Did*, ולכן *buy* חוזר לבסיס.` },
+    { t: `o`, a: `Why did you leave so early?`, he: `למה הלכת כל כך מוקדם?`, x: `מילת שאלה + *did* + נושא + פועל בסיסי.` },
+    { t: `o`, a: `I didn't have time to call you.`, he: `לא היה לי זמן להתקשר אליך.`, x: `*didn't* + *have* בצורת בסיס (לא *had*).` }
   ]
 },
 
 fut: {
   name: `עתיד`, en: `will / going to`,
-  desc: `החלטה ברגע או תוכנית מראש? will מול going to.`,
+  desc: `החלטה ברגע או תוכנית מראש? *will* מול *going to*.`,
   lesson: {
     title: `Future: will או going to?`,
     intro: `לשתי הצורות יש משמעות של עתיד, אבל יש ביניהן הבדל.`,
@@ -269,13 +378,31 @@ fut: {
     { t: `c`, q: `Don't worry. I ___ forget.`, o: [`won't`, `don't will`, `not will`], he: `אל תדאג. לא אשכח.`, x: `השלילה של *will* היא *won't* (= *will not*).` },
     { t: `o`, a: `Are you going to watch the game tonight?`, he: `אתה הולך לצפות במשחק הערב?`, x: `שאלה: *Are*, נושא, *going to*, ופועל.` },
     { t: `tf`, q: `She is going to start a new job in May.`, ok: true, he: `היא הולכת להתחיל עבודה חדשה במאי.`, x: `תוכנית שכבר נקבעה: *is going to start*. תקין.` },
-    { t: `c`, q: `Maybe people ___ live on Mars one day.`, o: [`will`, `are going`, `will to`], he: `אולי אנשים יגורו על מאדים יום אחד.`, x: `ניחוש על העתיד הרחוק, ולכן *will*.` }
+    { t: `c`, q: `Maybe people ___ live on Mars one day.`, o: [`will`, `are going`, `will to`], he: `אולי אנשים יגורו על מאדים יום אחד.`, x: `ניחוש על העתיד הרחוק, ולכן *will*.` },
+    { t: `c`, q: `The phone is ringing. I ___ answer it.`, o: [`will`, `will to`, `am`], he: `הטלפון מצלצל. אני אענה.`, x: `החלטה ברגע הדיבור: *will*. אחרי *will* אין *to*.` },
+    { t: `c`, q: `She ___ study medicine next year. She has already applied.`, o: [`is going to`, `will to`, `going to`], he: `היא הולכת ללמוד רפואה בשנה הבאה. היא כבר נרשמה.`, x: `תוכנית שכבר הוחלטה: *is going to* + פועל.` },
+    { t: `c`, q: `I think Maccabi ___ win the game.`, o: [`will`, `wills`, `will to`], he: `אני חושב שמכבי תנצח במשחק.`, x: `ניחוש עם *I think*: *will* + פועל בסיסי. ל-*will* אין *s* ואין *to*.` },
+    { t: `c`, q: `Look at those dark clouds! It ___ rain.`, o: [`is going to`, `will to`, `going`], he: `תראה את העננים השחורים! עומד לרדת גשם.`, x: `רואים סימן שמשהו עומד לקרות: *is going to*.` },
+    { t: `c`, q: `I ___ tell anyone your secret. I promise.`, o: [`won't`, `don't will`, `willn't`], he: `אני לא אספר לאף אחד את הסוד שלך. אני מבטיח.`, x: `הבטחה בשלילה: *won't* (= *will not*).` },
+    { t: `c`, q: `If you ___ me, I will help you.`, o: [`call`, `will call`, `called`], he: `אם תתקשר אליי, אעזור לך.`, x: `אחרי *if* מדברים על העתיד בהווה: *If you call*.` },
+    { t: `c`, q: `___ you come to my party on Friday?`, o: [`Will`, `Do will`, `Are`], he: `תבוא למסיבה שלי ביום שישי?`, x: `שאלה עם *will*: *Will* + נושא + פועל בסיסי.` },
+    { t: `c`, q: `We are ___ buy a new car next month.`, o: [`going to`, `go to`, `will`], he: `אנחנו הולכים לקנות מכונית חדשה בחודש הבא.`, x: `*are going to* + פועל בסיסי.` },
+    { t: `c`, q: `When she ___ 18, she will learn to drive.`, o: [`is`, `will be`, `was`], he: `כשהיא תהיה בת 18, היא תלמד לנהוג.`, x: `אחרי *when* מדברים על העתיד בהווה: *When she is 18*.` },
+    { t: `c`, q: `Don't touch that! You ___ burn yourself.`, o: [`will`, `are`, `won't to`], he: `אל תיגע בזה! אתה תיכווה.`, x: `אזהרה או ניחוש: *will* + פועל בסיסי.` },
+    { t: `tf`, q: `I'm going to study law at university.`, ok: true, he: `אני הולך ללמוד משפטים באוניברסיטה.`, x: `תוכנית: *am going to* + פועל בסיסי. המשפט תקין.` },
+    { t: `tf`, q: `When I will finish work, I will call you.`, ok: false, fix: `When I finish work, I will call you.`, x: `אחרי *when* לא שמים *will*: *When I finish*.` },
+    { t: `tf`, q: `They won't be home tonight.`, ok: true, he: `הם לא יהיו בבית הערב.`, x: `*won't* + *be* בצורת בסיס. המשפט תקין.` },
+    { t: `tf`, q: `We going to travel to Japan.`, ok: false, fix: `We are going to travel to Japan.`, x: `חסר *are*! המבנה: *am / is / are* + *going to* + פועל.` },
+    { t: `f`, q: `I will helping you with the dishes.`, bad: `helping`, fix: `help`, he: `אני אעזור לך עם הכלים.`, x: `אחרי *will* בא פועל בסיסי: *help*.` },
+    { t: `f`, q: `He is going to buys a new phone.`, bad: `buys`, fix: `buy`, he: `הוא הולך לקנות טלפון חדש.`, x: `אחרי *going to* בא פועל בסיסי, בלי *s*: *buy*.` },
+    { t: `o`, a: `I will see you tomorrow.`, alt: [`Tomorrow I will see you.`], he: `אראה אותך מחר.`, x: `*will* + פועל בסיסי (*see*).` },
+    { t: `o`, a: `What are you going to do this weekend?`, he: `מה אתה הולך לעשות בסוף השבוע?`, x: `מילת שאלה + *are* + נושא + *going to* + פועל.` }
   ]
 },
 
 pf: {
   name: `הווה מושלם`, en: `Present Perfect`,
-  desc: `have/has + V3: ניסיון, עד עכשיו, for/since, ולמה לא עם yesterday.`,
+  desc: `*have/has + V3*: ניסיון, עד עכשיו, *for/since*, ולמה לא עם *yesterday*.`,
   lesson: {
     title: `Present Perfect: have / has + V3`,
     intro: `זמן שאין לו מקבילה בעברית. הוא מחבר בין העבר להווה: משהו שקרה בעבר וחשוב עכשיו, או משהו שנמשך עד עכשיו.`,
@@ -306,13 +433,31 @@ pf: {
     { t: `c`, q: `They ___ to Eilat last summer.`, o: [`went`, `have gone`, `have been`], he: `הם נסעו לאילת בקיץ שעבר.`, x: `*last summer* הוא זמן מוגדר בעבר, ולכן עבר פשוט: *went*.` },
     { t: `f`, q: `She have just left.`, bad: `have`, fix: `has`, he: `היא בדיוק יצאה.`, x: `*She* הולך עם *has*: *She has just left*.` },
     { t: `tf`, q: `I have worked here since three years.`, ok: false, fix: `I have worked here for three years.`, x: `*three years* זה משך זמן, ולכן *for*. *since* בא עם נקודת התחלה.` },
-    { t: `c`, q: `Oh no! I ___ my keys. I can't find them anywhere.`, o: [`have lost`, `lose`, `have lose`], he: `אוי לא! איבדתי את המפתחות. אני לא מוצא אותם בשום מקום.`, x: `קרה בעבר, והתוצאה חשובה עכשיו (אין מפתחות), ולכן *have lost*.` }
+    { t: `c`, q: `Oh no! I ___ my keys. I can't find them anywhere.`, o: [`have lost`, `lose`, `have lose`], he: `אוי לא! איבדתי את המפתחות. אני לא מוצא אותם בשום מקום.`, x: `קרה בעבר, והתוצאה חשובה עכשיו (אין מפתחות), ולכן *have lost*.` },
+    { t: `c`, q: `I ___ never seen snow.`, o: [`have`, `has`, `am`], he: `אף פעם לא ראיתי שלג.`, x: `עם *I*: *have* + צורה שלישית (*seen*).` },
+    { t: `c`, q: `She ___ already eaten lunch.`, o: [`has`, `have`, `is`], he: `היא כבר אכלה ארוחת צהריים.`, x: `עם *she*: *has* + צורה שלישית (*eaten*).` },
+    { t: `c`, q: `Have you ever ___ to London?`, o: [`been`, `was`, `be`], he: `היית פעם בלונדון?`, x: `*Have you ever been* = היית פעם. *been* היא הצורה השלישית של *be*.` },
+    { t: `c`, q: `We have lived here ___ we were children.`, o: [`since`, `for`, `from`], he: `אנחנו גרים כאן מאז שהיינו ילדים.`, x: `*since* + נקודת התחלה ("מאז ש...").` },
+    { t: `c`, q: `He has worked at the bank ___ six months.`, o: [`for`, `since`, `ago`], he: `הוא עובד בבנק כבר שישה חודשים.`, x: `*for* + משך זמן (*six months*).` },
+    { t: `c`, q: `I ___ my homework yet.`, o: [`haven't finished`, `haven't finish`, `hasn't finished`], he: `עוד לא סיימתי את שיעורי הבית.`, x: `עם *I*: *haven't* + צורה שלישית (*finished*). *yet* בא בסוף.` },
+    { t: `c`, q: `She has just ___ the house.`, o: [`left`, `leave`, `leaved`], he: `היא בדיוק יצאה מהבית.`, x: `*has just* + צורה שלישית. *leave* חריג: *left*.` },
+    { t: `c`, q: `I ___ him yesterday at the mall.`, o: [`saw`, `have seen`, `have saw`], he: `ראיתי אותו אתמול בקניון.`, x: `עם זמן מוגדר בעבר (*yesterday*) רק עבר פשוט: *saw*.` },
+    { t: `c`, q: `How long ___ you known Dana?`, o: [`have`, `did`, `are`], he: `כמה זמן אתה מכיר את דנה?`, x: `משהו שנמשך עד עכשיו: *How long have you known...?*` },
+    { t: `c`, q: `They ___ written three books together.`, o: [`have`, `has`, `are`], he: `הם כתבו שלושה ספרים ביחד.`, x: `*They* + *have* + צורה שלישית (*written*).` },
+    { t: `tf`, q: `I have never ridden a horse.`, ok: true, he: `אף פעם לא רכבתי על סוס.`, x: `ניסיון בחיים: *have never* + צורה שלישית (*ridden*). המשפט תקין.` },
+    { t: `tf`, q: `She has went to the store.`, ok: false, fix: `She has gone to the store.`, x: `אחרי *has* באה צורה שלישית: *gone*, לא *went*.` },
+    { t: `tf`, q: `We have been friends since 2015.`, ok: true, he: `אנחנו חברים מאז 2015.`, x: `*since* + נקודת התחלה (שנה). המשפט תקין.` },
+    { t: `tf`, q: `He has finished the project last week.`, ok: false, fix: `He finished the project last week.`, x: `עם *last week* (זמן מוגדר בעבר) רק עבר פשוט: *finished*.` },
+    { t: `f`, q: `I has been to Rome twice.`, bad: `has`, fix: `have`, he: `הייתי ברומא פעמיים.`, x: `עם *I*: *have*, לא *has*.` },
+    { t: `f`, q: `They have knew each other for years.`, bad: `knew`, fix: `known`, he: `הם מכירים זה את זה כבר שנים.`, x: `אחרי *have* באה צורה שלישית: *known*.` },
+    { t: `o`, a: `Have you finished your homework yet?`, he: `כבר סיימת את שיעורי הבית?`, x: `שאלה: *Have* + נושא + צורה שלישית, ו-*yet* בסוף.` },
+    { t: `o`, a: `My parents have just bought a new car.`, he: `ההורים שלי בדיוק קנו מכונית חדשה.`, x: `*have just* + צורה שלישית: *just* בא בין *have* לפועל.` }
   ]
 },
 
 wo: {
   name: `סדר מילים`, en: `Word Order`,
-  desc: `התואר לפני השם, always לפני הפועל, ומקום לפני זמן.`,
+  desc: `התואר לפני השם, *always* לפני הפועל, ומקום לפני זמן.`,
   lesson: {
     title: `Word Order: סדר המילים במשפט`,
     intro: `באנגלית סדר המילים קבוע יותר מאשר בעברית, ובחלק מהמקרים הוא הפוך.`,
@@ -343,13 +488,31 @@ wo: {
     { t: `c`, q: `Where ___?`, o: [`do you work`, `you work`, `you do work`], he: `איפה אתה עובד?`, x: `מילת שאלה, *do*, נושא, ואז הפועל.` },
     { t: `tf`, q: `She speaks very well English.`, ok: false, fix: `She speaks English very well.`, x: `*English* (המושא) צמוד לפועל. *very well* בא בסוף.` },
     { t: `o`, a: `My sister is often tired after work.`, he: `אחותי עייפה לעתים קרובות אחרי העבודה.`, x: `*often* בא אחרי *is* (הפועל *be*).` },
-    { t: `c`, q: `I met ___ today.`, o: [`an interesting man`, `a man interesting`, `man an interesting`], he: `פגשתי היום איש מעניין.`, x: `מילית, תואר ושם עצם. ושימו לב: *an*, בגלל *interesting*.` }
+    { t: `c`, q: `I met ___ today.`, o: [`an interesting man`, `a man interesting`, `man an interesting`], he: `פגשתי היום איש מעניין.`, x: `מילית, תואר ושם עצם. ושימו לב: *an*, בגלל *interesting*.` },
+    { t: `o`, a: `I always brush my teeth before bed.`, alt: [`Before bed I always brush my teeth.`], he: `אני תמיד מצחצח שיניים לפני השינה.`, x: `מילת תדירות (*always*) באה לפני הפועל הראשי (*brush*).` },
+    { t: `o`, a: `We stayed in a cheap hotel.`, he: `נשארנו במלון זול.`, x: `שם התואר (*cheap*) בא לפני שם העצם (*hotel*), הפוך מעברית.` },
+    { t: `o`, a: `What do you usually eat for breakfast?`, he: `מה אתה בדרך כלל אוכל לארוחת בוקר?`, x: `מילת שאלה + *do* + נושא + *usually* + פועל. *usually* בא לפני הפועל הראשי.` },
+    { t: `o`, a: `He is never on time.`, he: `הוא אף פעם לא מגיע בזמן.`, x: `עם *be* מילת התדירות באה אחריו: *is never*.` },
+    { t: `o`, a: `I played football in the park yesterday.`, alt: [`Yesterday I played football in the park.`], he: `שיחקתי כדורגל בפארק אתמול.`, x: `מקום (*in the park*) לפני זמן (*yesterday*).` },
+    { t: `o`, a: `My little brother loves chocolate cake.`, he: `אחי הקטן אוהב עוגת שוקולד.`, x: `שם התואר לפני שם העצם: *my little brother*. ואחר כך נושא, פועל, מושא.` },
+    { t: `c`, q: `She ___.`, o: [`plays the piano very well`, `plays very well the piano`, `very well plays the piano`], he: `היא מנגנת בפסנתר טוב מאוד.`, x: `לא מפרידים בין הפועל למושא: *plays the piano*, ורק אחר כך *very well*.` },
+    { t: `c`, q: `We ___ to the beach on Saturdays.`, o: [`often go`, `go often`, `often goes`], he: `אנחנו הולכים לים לעתים קרובות בשבתות.`, x: `*often* בא לפני הפועל הראשי: *often go*. ועם *we* הפועל בלי *s*.` },
+    { t: `c`, q: `It's ___.`, o: [`a very expensive car`, `a car very expensive`, `very a expensive car`], he: `זאת מכונית מאוד יקרה.`, x: `שם התואר, וה-*very* שלפניו, באים לפני שם העצם: *a very expensive car*.` },
+    { t: `c`, q: `___ live?`, o: [`Where does she`, `Where she`, `Where she does`], he: `איפה היא גרה?`, x: `בשאלה: מילת שאלה, פועל עזר (*does*), נושא, פועל.` },
+    { t: `c`, q: `My father ___ tired after work.`, o: [`is usually`, `usually is`, `usually`], he: `אבא שלי בדרך כלל עייף אחרי העבודה.`, x: `עם *be* מילת התדירות באה אחריו: *is usually*.` },
+    { t: `c`, q: `I ___ in the morning.`, o: [`never drink coffee`, `drink never coffee`, `never coffee drink`], he: `אני אף פעם לא שותה קפה בבוקר.`, x: `*never* לפני הפועל, והמושא (*coffee*) מיד אחרי הפועל.` },
+    { t: `c`, q: `They live in ___.`, o: [`a quiet street`, `a street quiet`, `quiet a street`], he: `הם גרים ברחוב שקט.`, x: `שם התואר לפני שם העצם: *a quiet street*.` },
+    { t: `c`, q: `___ to the cinema last night?`, o: [`Did you go`, `You did go`, `Went you`], he: `הלכת לקולנוע אתמול בלילה?`, x: `שאלה בעבר: *Did* + נושא + פועל בסיסי.` },
+    { t: `tf`, q: `He drinks always milk before bed.`, ok: false, fix: `He always drinks milk before bed.`, x: `*always* בא לפני הפועל הראשי: *always drinks*.` },
+    { t: `tf`, q: `I read the newspaper every morning.`, ok: true, he: `אני קורא את העיתון כל בוקר.`, x: `נושא, פועל, מושא, ובסוף הזמן. המשפט תקין.` },
+    { t: `tf`, q: `She has a car red.`, ok: false, fix: `She has a red car.`, x: `שם התואר לפני שם העצם: *a red car*.` },
+    { t: `tf`, q: `They are often late for class.`, ok: true, he: `הם מאחרים לשיעור לעתים קרובות.`, x: `עם *be* מילת התדירות באה אחריו: *are often*. המשפט תקין.` }
   ]
 },
 
 prep: {
   name: `in / on / at`, en: `Prepositions`,
-  desc: `מתי in, מתי on ומתי at, בזמן ובמקום.`,
+  desc: `מתי *in*, מתי *on* ומתי *at*, בזמן ובמקום.`,
   lesson: {
     title: `in / on / at: מילות יחס של זמן ומקום`,
     intro: `בעברית אומרים "ב" כמעט על הכל ("ביום ראשון", "בשמונה", "ביולי"). באנגלית יש שלוש אפשרויות, לפי כמה "גדול" הזמן או המקום.`,
@@ -380,13 +543,31 @@ prep: {
     { t: `f`, q: `The cat is sleeping at the box.`, bad: `at`, fix: `in`, he: `החתול ישן בקופסה.`, x: `בתוך משהו, ולכן *in the box*.` },
     { t: `c`, q: `He was born ___ 12 April 1990.`, o: [`on`, `in`, `at`], he: `הוא נולד ב-12 באפריל 1990.`, x: `תאריך מלא (יום מסוים), ולכן *on*, גם כשיש בו שנה.` },
     { t: `tf`, q: `My mother is at home now.`, ok: true, he: `אמא שלי בבית עכשיו.`, x: `*at home* הוא ביטוי קבוע. תקין!` },
-    { t: `c`, q: `I always drink coffee ___ the morning.`, o: [`in`, `on`, `at`], he: `אני תמיד שותה קפה בבוקר.`, x: `חלק מהיום, ולכן *in the morning*.` }
+    { t: `c`, q: `I always drink coffee ___ the morning.`, o: [`in`, `on`, `at`], he: `אני תמיד שותה קפה בבוקר.`, x: `חלק מהיום, ולכן *in the morning*.` },
+    { t: `c`, q: `The meeting is ___ Tuesday.`, o: [`on`, `in`, `at`], he: `הפגישה ביום שלישי.`, x: `עם ימים: *on*.` },
+    { t: `c`, q: `We moved here ___ 2019.`, o: [`in`, `on`, `at`], he: `עברנו לכאן ב-2019.`, x: `עם שנה: *in*.` },
+    { t: `c`, q: `I'll call you ___ noon.`, o: [`at`, `in`, `on`], he: `אתקשר אליך בצהריים.`, x: `*at noon*: נקודת זמן.` },
+    { t: `c`, q: `The keys are ___ the table.`, o: [`on`, `in`, `at`], he: `המפתחות על השולחן.`, x: `על משטח: *on*.` },
+    { t: `c`, q: `There's some milk ___ the fridge.`, o: [`in`, `on`, `at`], he: `יש קצת חלב במקרר.`, x: `בתוך: *in*.` },
+    { t: `c`, q: `My dad is still ___ work.`, o: [`at`, `in`, `on`], he: `אבא שלי עדיין בעבודה.`, x: `*at work*: ביטוי קבוע, כמו *at home* ו-*at school*.` },
+    { t: `c`, q: `We usually go on vacation ___ the summer.`, o: [`in`, `on`, `at`], he: `אנחנו בדרך כלל יוצאים לחופשה בקיץ.`, x: `עונה: *in*.` },
+    { t: `c`, q: `Her party is ___ Friday night.`, o: [`on`, `in`, `at`], he: `המסיבה שלה ביום שישי בערב.`, x: `יום מסוים, גם עם חלק מהיום: *on Friday night*.` },
+    { t: `c`, q: `The shop closes ___ 10 p.m.`, o: [`at`, `on`, `in`], he: `החנות נסגרת ב-10 בלילה.`, x: `שעה: *at*.` },
+    { t: `c`, q: `Someone is ___ the door.`, o: [`at`, `on`, `in`], he: `מישהו בדלת.`, x: `בנקודה: *at the door*.` },
+    { t: `tf`, q: `I'll see you in Sunday.`, ok: false, fix: `I'll see you on Sunday.`, x: `עם ימים: *on*.` },
+    { t: `tf`, q: `There is a fly on the ceiling.`, ok: true, he: `יש זבוב על התקרה.`, x: `על משטח (גם תקרה): *on*. המשפט תקין.` },
+    { t: `tf`, q: `We arrived at 6:30.`, ok: true, he: `הגענו ב-6:30.`, x: `שעה: *at*. המשפט תקין.` },
+    { t: `tf`, q: `My grandparents live at Tiberias.`, ok: false, fix: `My grandparents live in Tiberias.`, x: `עיר: *in*.` },
+    { t: `f`, q: `The book is in the shelf.`, bad: `in`, fix: `on`, he: `הספר על המדף.`, x: `על משטח: *on the shelf*.` },
+    { t: `f`, q: `I love walking on the beach at the evening.`, bad: `at`, fix: `in`, he: `אני אוהב ללכת על החוף בערב.`, x: `חלקי היום: *in the evening* (אבל *at night*).` },
+    { t: `o`, a: `The children are playing in the garden.`, he: `הילדים משחקים בגינה.`, x: `בתוך שטח: *in the garden*.` },
+    { t: `o`, a: `We have a test on Thursday morning.`, alt: [`On Thursday morning we have a test.`], he: `יש לנו מבחן ביום חמישי בבוקר.`, x: `יום מסוים, גם עם חלק מהיום: *on Thursday morning*.` }
   ]
 },
 
 pron: {
   name: `כינויים ושייכות`, en: `Pronouns & Possessives`,
-  desc: `me/my/mine, his/her, its/it's, their/there/they're.`,
+  desc: `*me/my/mine*, *his/her*, *its/it's*, *their/there/they're*.`,
   lesson: {
     title: `Pronouns: כינויי גוף ושייכות`,
     intro: `בעברית "שלו" ו"שלה" תלויים בבעלים, וגם באנגלית: *his* = של זכר, *her* = של נקבה, לא משנה מה החפץ.`,
@@ -416,13 +597,31 @@ pron: {
     { t: `c`, q: `My parents sold ___ old car.`, o: [`their`, `there`, `they're`], he: `ההורים שלי מכרו את המכונית הישנה שלהם.`, x: `שייכות ("שלהם"), ולכן *their*.` },
     { t: `tf`, q: `The dog is hungry. Give it its food.`, ok: true, he: `הכלב רעב. תן לו את האוכל שלו.`, x: `*it* הוא מושא, ו-*its* = שלו (של הכלב). תקין!` },
     { t: `c`, q: `We invited them, but they didn't invite ___.`, o: [`us`, `we`, `our`], he: `הזמנו אותם, אבל הם לא הזמינו אותנו.`, x: `מושא (אחרי הפועל), ולכן *us*.` },
-    { t: `o`, a: `Is that car yours or theirs?`, he: `המכונית ההיא שלך או שלהם?`, x: `*yours* ו-*theirs* עומדים לבד, בלי שם עצם אחריהם.` }
+    { t: `o`, a: `Is that car yours or theirs?`, he: `המכונית ההיא שלך או שלהם?`, x: `*yours* ו-*theirs* עומדים לבד, בלי שם עצם אחריהם.` },
+    { t: `c`, q: `Maya lost ___ phone.`, o: [`her`, `his`, `she`], he: `מאיה איבדה את הטלפון שלה.`, x: `*Maya* היא בת, ולכן *her phone*.` },
+    { t: `c`, q: `Can you help ___? I can't open this.`, o: [`me`, `I`, `my`], he: `אתה יכול לעזור לי? אני לא מצליח לפתוח את זה.`, x: `אחרי פועל (*help*) בא כינוי מושא: *me*.` },
+    { t: `c`, q: `This isn't my bag. ___ is blue.`, o: [`Mine`, `My`, `Me`], he: `זה לא התיק שלי. שלי כחול.`, x: `לבד, בלי שם עצם: *Mine*.` },
+    { t: `c`, q: `The kids are hungry. Let's give ___ some food.`, o: [`them`, `they`, `their`], he: `הילדים רעבים. בוא ניתן להם אוכל.`, x: `אחרי פועל בא כינוי מושא: *them*.` },
+    { t: `c`, q: `___ going to be a great day!`, o: [`It's`, `Its`, `It`], he: `זה הולך להיות יום מעולה!`, x: `*It's* = *It is*. *Its* = שלו (שייכות).` },
+    { t: `c`, q: `Dan and ___ are going to the movies.`, o: [`I`, `me`, `my`], he: `דן ואני הולכים לסרט.`, x: `בתפקיד הנושא (מי שעושה): *I*. בדיקה: מורידים את *Dan and* ונשאר *I am going*, לא *me am going*.` },
+    { t: `c`, q: `Is this ___ coat or mine?`, o: [`your`, `yours`, `you're`], he: `זה המעיל שלך או שלי?`, x: `לפני שם עצם (*coat*): *your*.` },
+    { t: `c`, q: `The bird hurt ___ wing.`, o: [`its`, `it's`, `his`], he: `הציפור פצעה את הכנף שלה.`, x: `שייכות של חיה: *its*. *it's* = *it is*.` },
+    { t: `c`, q: `I think ___ right. Let's do it your way.`, o: [`you're`, `your`, `yours`], he: `אני חושב שאתה צודק. בוא נעשה את זה בדרך שלך.`, x: `*you're* = *you are*. כאן צריך "אתה" ופועל: *you're right*.` },
+    { t: `c`, q: `Those books aren't ours. They're ___.`, o: [`theirs`, `their`, `there`], he: `הספרים האלה לא שלנו. הם שלהם.`, x: `לבד, בלי שם עצם: *theirs*.` },
+    { t: `tf`, q: `Him and his wife live in Haifa.`, ok: false, fix: `He and his wife live in Haifa.`, x: `בתפקיד הנושא: *He*. *Him* הוא מושא (בא אחרי פועל).` },
+    { t: `tf`, q: `Is that bike yours?`, ok: true, he: `האופניים האלה שלך?`, x: `לבד, בלי שם עצם: *yours*. המשפט תקין.` },
+    { t: `tf`, q: `The teacher gave us a lot of homework.`, ok: true, he: `המורה נתן לנו הרבה שיעורי בית.`, x: `אחרי פועל בא כינוי מושא: *us*. המשפט תקין.` },
+    { t: `tf`, q: `Your welcome!`, ok: false, fix: `You're welcome!`, x: `*You're* = *You are*. *Your* = שלך.` },
+    { t: `f`, q: `She called my and asked for help.`, bad: `my`, fix: `me`, he: `היא התקשרה אליי וביקשה עזרה.`, x: `אחרי פועל (*called*) בא כינוי מושא: *me*.` },
+    { t: `f`, q: `There car is parked outside.`, bad: `There`, fix: `Their`, he: `המכונית שלהם חונה בחוץ.`, x: `שייכות: *Their*. *There* = שם.` },
+    { t: `o`, a: `Please tell her the truth.`, he: `בבקשה תגיד לה את האמת.`, x: `אחרי פועל (*tell*) בא כינוי מושא: *her*.` },
+    { t: `o`, a: `This is my sister and her husband.`, he: `זאת אחותי ובעלה.`, x: `"אחותי" = *my sister*. "בעלה" (הבעל שלה) = *her husband*.` }
   ]
 },
 
 qty: {
   name: `כמויות`, en: `much / many / some / any`,
-  desc: `דברים שסופרים ושלא סופרים, much/many, a few/a little, some/any.`,
+  desc: `דברים שסופרים ושלא סופרים, *much/many*, *a few/a little*, *some/any*.`,
   lesson: {
     title: `Countable & Uncountable: כמויות`,
     intro: `באנגלית חשוב לדעת אם אפשר לספור משהו (*apple*, *apples*) או לא (*water, money, information*).`,
@@ -454,13 +653,31 @@ qty: {
     { t: `f`, q: `The news are very bad today.`, bad: `are`, fix: `is`, he: `החדשות רעות מאוד היום.`, x: `*news* נחשב יחיד (לא סופרים), למרות ה-*s* בסוף, ולכן *The news is*.` },
     { t: `tf`, q: `There are a lot of people here.`, ok: true, he: `יש פה הרבה אנשים.`, x: `*a lot of* מתאים גם לדברים שסופרים, ו-*people* ברבים, ולכן *are*. תקין!` },
     { t: `c`, q: `Would you like ___ cake?`, o: [`some`, `any`, `many`], he: `תרצה קצת עוגה?`, x: `בהצעה (*Would you like...?*) משתמשים ב-*some*, למרות שזו שאלה.` },
-    { t: `o`, a: `We don't have any homework today.`, he: `אין לנו שיעורי בית היום.`, x: `בשלילה: *any*. ואת *homework* לא סופרים.` }
+    { t: `o`, a: `We don't have any homework today.`, he: `אין לנו שיעורי בית היום.`, x: `בשלילה: *any*. ואת *homework* לא סופרים.` },
+    { t: `c`, q: `How ___ money do you need?`, o: [`much`, `many`, `a few`], he: `כמה כסף אתה צריך?`, x: `*money* לא סופרים, ולכן *How much*.` },
+    { t: `c`, q: `There aren't ___ students in the class today.`, o: [`many`, `much`, `a little`], he: `אין הרבה תלמידים בכיתה היום.`, x: `*students* סופרים (רבים), ולכן *many*.` },
+    { t: `c`, q: `I have ___ questions for you.`, o: [`some`, `any`, `much`], he: `יש לי כמה שאלות בשבילך.`, x: `במשפט חיובי: *some*.` },
+    { t: `c`, q: `We don't have ___ bread left.`, o: [`any`, `some`, `many`], he: `לא נשאר לנו לחם.`, x: `בשלילה: *any*. *bread* לא סופרים, ולכן לא *many*.` },
+    { t: `c`, q: `There are three ___ in my family.`, o: [`women`, `womans`, `woman`], he: `יש שלוש נשים במשפחה שלי.`, x: `רבים חריג: *woman* ← *women*.` },
+    { t: `c`, q: `She drinks ___ water every day.`, o: [`a lot of`, `many`, `a few`], he: `היא שותה הרבה מים כל יום.`, x: `*water* לא סופרים. במשפט חיובי אומרים *a lot of*.` },
+    { t: `c`, q: `Can I have ___ juice, please?`, o: [`some`, `any`, `many`], he: `אפשר לקבל קצת מיץ, בבקשה?`, x: `בבקשה, גם כשהיא שאלה, אומרים *some*.` },
+    { t: `c`, q: `I only have ___ minutes. Let's be quick.`, o: [`a few`, `a little`, `much`], he: `יש לי רק כמה דקות. בוא נזדרז.`, x: `*minutes* סופרים, ולכן *a few*.` },
+    { t: `c`, q: `Both of my ___ hurt after the long walk.`, o: [`feet`, `foots`, `foot`], he: `שתי כפות הרגליים שלי כואבות אחרי ההליכה הארוכה.`, x: `רבים חריג: *foot* ← *feet*.` },
+    { t: `c`, q: `We bought new ___ for the living room.`, o: [`furniture`, `furnitures`, `a furniture`], he: `קנינו רהיטים חדשים לסלון.`, x: `*furniture* באנגלית לא סופרים: אין *furnitures* ואין *a furniture*.` },
+    { t: `tf`, q: `How many homework do we have?`, ok: false, fix: `How much homework do we have?`, x: `*homework* לא סופרים, ולכן *How much*.` },
+    { t: `tf`, q: `There are a few apples on the table.`, ok: true, he: `יש כמה תפוחים על השולחן.`, x: `*apples* סופרים: *a few*. המשפט תקין.` },
+    { t: `tf`, q: `I don't have some money.`, ok: false, fix: `I don't have any money.`, x: `בשלילה: *any*.` },
+    { t: `tf`, q: `Many people were at the concert.`, ok: true, he: `הרבה אנשים היו בהופעה.`, x: `*people* זה רבים (של *person*), ולכן *many*. המשפט תקין.` },
+    { t: `f`, q: `Can you give me some advices?`, bad: `advices`, fix: `advice`, he: `אתה יכול לתת לי כמה עצות?`, x: `*advice* לא סופרים: אין *advices*. אומרים *some advice*.` },
+    { t: `f`, q: `There is many cars on the road.`, bad: `is`, fix: `are`, he: `יש הרבה מכוניות על הכביש.`, x: `*many cars* זה רבים, ולכן *There are*.` },
+    { t: `o`, a: `How many brothers do you have?`, he: `כמה אחים יש לך?`, x: `*brothers* סופרים: *How many*.` },
+    { t: `o`, a: `There is a little sugar in my tea.`, he: `יש קצת סוכר בתה שלי.`, x: `*sugar* לא סופרים: *a little*.` }
   ]
 },
 
 comp: {
   name: `השוואה`, en: `Comparatives & Superlatives`,
-  desc: `bigger than, more interesting, the best.`,
+  desc: `*bigger than*, *more interesting*, *the best*.`,
   lesson: {
     title: `השוואה: "יותר" ו"הכי"`,
     intro: `כשמשווים בין שני דברים משתמשים ב-*comparative* ("יותר"). כשדבר אחד בולט מכל השאר משתמשים ב-*superlative* ("הכי").`,
@@ -492,13 +709,31 @@ comp: {
     { t: `tf`, q: `This is the most cheap hotel in town.`, ok: false, fix: `This is the cheapest hotel in town.`, x: `*cheap* מילה קצרה, ולכן *the cheapest*.` },
     { t: `c`, q: `Today is ___ than yesterday.`, o: [`hotter`, `hoter`, `more hot`], he: `היום חם יותר מאתמול.`, x: `*hot* נגמר בעיצור-תנועה-עיצור, ולכן מכפילים: *hotter*.` },
     { t: `o`, a: `Who is the funniest person in your family?`, he: `מי האדם הכי מצחיק במשפחה שלך?`, x: `*funny* ← *the funniest* (ה-*y* הופכת ל-*i*).` },
-    { t: `tf`, q: `Your English is better than mine.`, ok: true, he: `האנגלית שלך טובה יותר משלי.`, x: `*good* ← *better*, ואחריו *than*. תקין!` }
+    { t: `tf`, q: `Your English is better than mine.`, ok: true, he: `האנגלית שלך טובה יותר משלי.`, x: `*good* ← *better*, ואחריו *than*. תקין!` },
+    { t: `c`, q: `My bag is ___ than yours.`, o: [`heavier`, `heavyer`, `more heavy`], he: `התיק שלי כבד יותר משלך.`, x: `*heavy* נגמר ב-*y*: *heavier*.` },
+    { t: `c`, q: `This is the ___ movie I have ever seen.`, o: [`worst`, `baddest`, `worse`], he: `זה הסרט הכי גרוע שראיתי אי פעם.`, x: `חריג: *bad*, *worse*, *the worst*.` },
+    { t: `c`, q: `A train is ___ than a bus.`, o: [`faster`, `more fast`, `fastest`], he: `רכבת מהירה יותר מאוטובוס.`, x: `מילה קצרה: *fast* ← *faster*. אחרי השוואה בא *than*.` },
+    { t: `c`, q: `She is the ___ student in the class.`, o: [`most intelligent`, `intelligentest`, `more intelligent`], he: `היא התלמידה הכי חכמה בכיתה.`, x: `מילה ארוכה: *the most intelligent*.` },
+    { t: `c`, q: `Your idea is ___ than mine.`, o: [`better`, `gooder`, `more good`], he: `הרעיון שלך טוב יותר משלי.`, x: `חריג: *good* ← *better*.` },
+    { t: `c`, q: `It was ___ day of the year.`, o: [`the hottest`, `the hotter`, `hottest`], he: `זה היה היום הכי חם בשנה.`, x: `"הכי" = *the* + *est*. ב-*hot* ה-*t* מוכפלת: *the hottest*.` },
+    { t: `c`, q: `My new phone is ___ my old one.`, o: [`as fast as`, `as fast than`, `fast as`], he: `הטלפון החדש שלי מהיר כמו הישן.`, x: `שוויון: *as* + תואר + *as*.` },
+    { t: `c`, q: `This chair is ___ than that one.`, o: [`more comfortable`, `comfortabler`, `most comfortable`], he: `הכיסא הזה נוח יותר מההוא.`, x: `מילה ארוכה: *more comfortable*.` },
+    { t: `c`, q: `Math is ___ than history for me.`, o: [`easier`, `more easy`, `easyer`], he: `מתמטיקה קלה לי יותר מהיסטוריה.`, x: `*easy* ← *easier* (ה-*y* הופך ל-*i*).` },
+    { t: `c`, q: `He is ___ person I know.`, o: [`the kindest`, `the kinder`, `kindest`], he: `הוא האדם הכי נחמד שאני מכיר.`, x: `"הכי" = *the* + *est*: *the kindest*.` },
+    { t: `tf`, q: `My house is more big than yours.`, ok: false, fix: `My house is bigger than yours.`, x: `מילה קצרה: *bigger*, לא *more big*.` },
+    { t: `tf`, q: `This is the most beautiful beach in Israel.`, ok: true, he: `זה החוף הכי יפה בישראל.`, x: `מילה ארוכה: *the most beautiful*. המשפט תקין.` },
+    { t: `tf`, q: `He runs faster then me.`, ok: false, fix: `He runs faster than me.`, x: `בהשוואה אומרים *than* (עם *a*). *then* = אז.` },
+    { t: `tf`, q: `My sister is younger than me.`, ok: true, he: `אחותי צעירה ממני.`, x: `*young* ← *younger*, ואחריו *than*. המשפט תקין.` },
+    { t: `f`, q: `This is the more interesting book I've read.`, bad: `more`, fix: `most`, he: `זה הספר הכי מעניין שקראתי.`, x: `"הכי" = *the most*, לא *the more*.` },
+    { t: `f`, q: `She is more taller than her brother.`, bad: `more`, fix: ``, he: `היא גבוהה יותר מאחיה.`, x: `לא משלבים את שתי הדרכים: *taller* לבד, בלי *more*.` },
+    { t: `o`, a: `Who is the tallest player on the team?`, he: `מי השחקן הכי גבוה בקבוצה?`, x: `"הכי" = *the tallest*.` },
+    { t: `o`, a: `My English is not as good as yours.`, he: `האנגלית שלי לא טובה כמו שלך.`, x: `שוויון בשלילה: *not as* + תואר + *as*.` }
   ]
 },
 
 mod: {
   name: `פעלים מודליים`, en: `can / must / should / have to`,
-  desc: `יכולת, חובה ועצה. ובלי to ובלי s אחריהם.`,
+  desc: `יכולת, חובה ועצה. ובלי *to* ובלי *s* אחריהם.`,
   lesson: {
     title: `Modals: can, could, must, should, have to`,
     intro: `פעלים מיוחדים שמוסיפים לפועל משמעות של יכולת, חובה, אפשרות או עצה.`,
@@ -529,13 +764,31 @@ mod: {
     { t: `c`, q: `___ I open the window?`, o: [`Can`, `Do`, `Am`], he: `אפשר לפתוח את החלון?`, x: `בקשת רשות: *Can I...?* (בלי *do*).` },
     { t: `tf`, q: `He have to work on Fridays.`, ok: false, fix: `He has to work on Fridays.`, x: `*have to* מתנהג כמו פועל רגיל, ולכן עם *he*: *has to*.` },
     { t: `o`, a: `You should not eat so much sugar.`, he: `לא כדאי לך לאכול כל כך הרבה סוכר.`, x: `בשלילה *not* בא מיד אחרי המודאל: *should not* (*shouldn't*).` },
-    { t: `c`, q: `Do you ___ wear a uniform at school?`, o: [`have to`, `must`, `should to`], he: `אתם חייבים ללבוש תלבושת אחידה בבית הספר?`, x: `אחרי *Do you* צריך פועל, ולכן *have to*. (*must* לא בא אחרי *do*.)` }
+    { t: `c`, q: `Do you ___ wear a uniform at school?`, o: [`have to`, `must`, `should to`], he: `אתם חייבים ללבוש תלבושת אחידה בבית הספר?`, x: `אחרי *Do you* צריך פועל, ולכן *have to*. (*must* לא בא אחרי *do*.)` },
+    { t: `c`, q: `You ___ wear a seatbelt in the car. It's the law.`, o: [`have to`, `don't have to`, `can't`], he: `חייבים לחגור חגורת בטיחות ברכב. זה החוק.`, x: `חובה מבחוץ (חוק): *have to*.` },
+    { t: `c`, q: `___ you speak French?`, o: [`Can`, `Do can`, `Are`], he: `אתה יודע לדבר צרפתית?`, x: `שאלה עם *can*: *Can* + נושא + פועל, בלי *do*.` },
+    { t: `c`, q: `You ___ eat that. It's poisonous!`, o: [`mustn't`, `don't have to`, `should`], he: `אסור לך לאכול את זה. זה רעיל!`, x: `אסור: *mustn't*.` },
+    { t: `c`, q: `It's cold outside. You ___ take a jacket.`, o: [`should`, `shouldn't`, `mustn't`], he: `קר בחוץ. כדאי שתיקח מעיל.`, x: `עצה: *should*.` },
+    { t: `c`, q: `He ___ come to the party. He's sick.`, o: [`can't`, `can to`, `cans`], he: `הוא לא יכול לבוא למסיבה. הוא חולה.`, x: `*can't* + פועל בסיסי.` },
+    { t: `c`, q: `She ___ work on Saturdays. It's her day off.`, o: [`doesn't have to`, `mustn't`, `has not to`], he: `היא לא צריכה לעבוד בשבת. זה היום החופשי שלה.`, x: `לא חייבת: *doesn't have to*. (*mustn't* = אסור.)` },
+    { t: `c`, q: `When I was a child, I ___ climb trees very fast.`, o: [`could`, `can`, `could to`], he: `כשהייתי ילד, יכולתי לטפס על עצים מהר מאוד.`, x: `יכולת בעבר: *could*.` },
+    { t: `c`, q: `You ___ be so rude. It's not nice.`, o: [`shouldn't`, `should`, `don't should`], he: `לא כדאי שתהיה כל כך גס. זה לא יפה.`, x: `עצה בשלילה: *shouldn't*.` },
+    { t: `c`, q: `Do we ___ bring our own food?`, o: [`have to`, `must`, `can to`], he: `אנחנו צריכים להביא אוכל משלנו?`, x: `בשאלה עם *have to* צריך *do*: *Do we have to...?*` },
+    { t: `c`, q: `I'm sorry, I ___ help you right now. I'm busy.`, o: [`can't`, `mustn't`, `don't can`], he: `מצטער, אני לא יכול לעזור לך עכשיו. אני עסוק.`, x: `אי אפשר (חוסר יכולת): *can't*.` },
+    { t: `tf`, q: `You should to drink more water.`, ok: false, fix: `You should drink more water.`, x: `אחרי *should* אין *to*.` },
+    { t: `tf`, q: `She can't drive yet. She's only 15.`, ok: true, he: `היא עוד לא יכולה לנהוג. היא רק בת 15.`, x: `*can't* + פועל בסיסי. המשפט תקין.` },
+    { t: `tf`, q: `Does she can swim?`, ok: false, fix: `Can she swim?`, x: `עם *can* לא משתמשים ב-*does*: *Can she swim?*` },
+    { t: `tf`, q: `We must be quiet in the library.`, ok: true, he: `אנחנו חייבים לשמור על שקט בספרייה.`, x: `חובה: *must* + פועל בסיסי (*be*). המשפט תקין.` },
+    { t: `f`, q: `He musts finish the work today.`, bad: `musts`, fix: `must`, he: `הוא חייב לסיים את העבודה היום.`, x: `למודאל אין *s*: *He must*.` },
+    { t: `f`, q: `They have to leaving at six.`, bad: `leaving`, fix: `leave`, he: `הם צריכים לצאת בשש.`, x: `אחרי *have to* בא פועל בסיסי: *leave*.` },
+    { t: `o`, a: `Can I borrow your pen?`, he: `אפשר לשאול את העט שלך?`, x: `בקשת רשות: *Can I* + פועל בסיסי.` },
+    { t: `o`, a: `You don't have to come with us.`, he: `אתה לא חייב לבוא איתנו.`, x: `*don't have to* = לא חייבים (אבל מותר).` }
   ]
 },
 
 cond: {
   name: `משפטי תנאי`, en: `If: Conditionals`,
-  desc: `If it rains... / If I were rich... בלי will בחלק של if.`,
+  desc: `*If it rains...* / *If I were rich...* בלי *will* בחלק של *if*.`,
   lesson: {
     title: `Conditionals: משפטי "אם"`,
     intro: `יש כמה סוגים של משפטי תנאי, לפי כמה סביר שהדבר יקרה.`,
@@ -567,13 +820,31 @@ cond: {
     { t: `c`, q: `What would you do if you ___ a lion?`, o: [`saw`, `see`, `will see`], he: `מה היית עושה אם היית רואה אריה?`, x: `יש *would* בחלק אחד, ולכן עבר בחלק של *if*: *saw*.` },
     { t: `o`, a: `If you are hungry, I will make you a sandwich.`, alt: [`I will make you a sandwich if you are hungry.`], he: `אם אתה רעב, אכין לך כריך.`, x: `תנאי ראשון: *If* והווה, ואחר כך *will* ופועל.` },
     { t: `tf`, q: `If I would know the answer, I would tell you.`, ok: false, fix: `If I knew the answer, I would tell you.`, x: `בחלק של *if* לא שמים *would*: *If I knew*.` },
-    { t: `c`, q: `If we leave now, we ___ the train.`, o: [`will catch`, `would caught`, `caught`], he: `אם נצא עכשיו, נתפוס את הרכבת.`, x: `*If* והווה (*leave*), ולכן *will* ופועל.` }
+    { t: `c`, q: `If we leave now, we ___ the train.`, o: [`will catch`, `would caught`, `caught`], he: `אם נצא עכשיו, נתפוס את הרכבת.`, x: `*If* והווה (*leave*), ולכן *will* ופועל.` },
+    { t: `c`, q: `If you ___ water to 100 degrees, it boils.`, o: [`heat`, `will heat`, `heated`], he: `אם מחממים מים ל-100 מעלות, הם רותחים.`, x: `תנאי אפס (עובדה): *If* + הווה, ואחר כך הווה.` },
+    { t: `c`, q: `If I see Dan, I ___ him.`, o: [`will tell`, `would told`, `tell will`], he: `אם אראה את דן, אגיד לו.`, x: `תנאי ראשון: *If* + הווה, ואחר כך *will* + פועל.` },
+    { t: `c`, q: `If I ___ you, I would study harder.`, o: [`were`, `be`, `would be`], he: `אם הייתי במקומך, הייתי לומד יותר.`, x: `*If I were you* = אם הייתי במקומך. בתנאי השני אומרים *were*, גם עם *I*.` },
+    { t: `c`, q: `If she ___ harder, she would pass the test.`, o: [`studied`, `studies`, `will study`], he: `אם היא הייתה לומדת יותר, היא הייתה עוברת את המבחן.`, x: `תנאי שני: *If* + עבר (*studied*), ואחר כך *would*.` },
+    { t: `c`, q: `We ___ go to the beach if it's sunny tomorrow.`, o: [`will`, `would`, `are`], he: `נלך לים אם יהיה שמשי מחר.`, x: `תנאי ראשון: *will* + פועל, והחלק של *if* בהווה.` },
+    { t: `c`, q: `If I won the lottery, I ___ buy a big house.`, o: [`would`, `will`, `am`], he: `אם הייתי זוכה בלוטו, הייתי קונה בית גדול.`, x: `תנאי שני: *If* + עבר (*won*), ואחר כך *would*.` },
+    { t: `c`, q: `If you don't hurry, you ___ miss the bus.`, o: [`will`, `would`, `are`], he: `אם לא תמהר, תפספס את האוטובוס.`, x: `תנאי ראשון: *If* + הווה (*don't hurry*), ואחר כך *will*.` },
+    { t: `c`, q: `If plants don't get water, they ___.`, o: [`die`, `would die`, `died`], he: `אם צמחים לא מקבלים מים, הם מתים.`, x: `עובדה כללית (תנאי אפס): הווה בשני החלקים.` },
+    { t: `c`, q: `If I ___ his number, I would call him.`, o: [`knew`, `know`, `will know`], he: `אם הייתי יודע את המספר שלו, הייתי מתקשר אליו.`, x: `תנאי שני: *If* + עבר (*knew*), ואחר כך *would*.` },
+    { t: `c`, q: `What will you do if you ___ the job?`, o: [`don't get`, `won't get`, `wouldn't get`], he: `מה תעשה אם לא תקבל את העבודה?`, x: `בחלק של *if* לא שמים *will*: *if you don't get*.` },
+    { t: `tf`, q: `If I had wings, I would fly.`, ok: true, he: `אם היו לי כנפיים, הייתי עף.`, x: `תנאי שני (דמיוני): *If* + עבר, ואחר כך *would* + פועל. המשפט תקין.` },
+    { t: `tf`, q: `If she will call, tell her I'm busy.`, ok: false, fix: `If she calls, tell her I'm busy.`, x: `בחלק של *if* לא שמים *will*: *If she calls*.` },
+    { t: `tf`, q: `I would buy that car if I had the money.`, ok: true, he: `הייתי קונה את המכונית הזאת אם היה לי כסף.`, x: `תנאי שני בסדר הפוך: *would* + פועל, ואחר כך *if* + עבר. המשפט תקין.` },
+    { t: `tf`, q: `If I were rich, I will travel a lot.`, ok: false, fix: `If I were rich, I would travel a lot.`, x: `תנאי שני (דמיוני): אחרי *If I were* בא *would*, לא *will*.` },
+    { t: `f`, q: `If you will need help, call me.`, bad: `will`, fix: ``, he: `אם תצטרך עזרה, תתקשר אליי.`, x: `בחלק של *if* לא שמים *will*: *If you need help*.` },
+    { t: `f`, q: `If I had time, I will help you.`, bad: `will`, fix: `would`, he: `אם היה לי זמן, הייתי עוזר לך.`, x: `תנאי שני: *If* + עבר (*had*), ואחר כך *would*.` },
+    { t: `o`, a: `If you mix blue and yellow, you get green.`, alt: [`You get green if you mix blue and yellow.`], he: `אם מערבבים כחול וצהוב, מקבלים ירוק.`, x: `תנאי אפס (עובדה): הווה בשני החלקים.` },
+    { t: `o`, a: `What would you do if you were me?`, he: `מה היית עושה אם היית במקומי?`, x: `תנאי שני: *would* + פועל, ו-*if* + *were*.` }
   ]
 },
 
 pas: {
   name: `סביל`, en: `Passive Voice`,
-  desc: `is made / was built, כשהפעולה חשובה יותר ממי שעשה אותה.`,
+  desc: `*is made / was built*, כשהפעולה חשובה יותר ממי שעשה אותה.`,
   lesson: {
     title: `Passive Voice: סביל`,
     intro: `משתמשים בסביל כשמה שקרה חשוב יותר ממי שעשה את זה, או כשלא יודעים מי עשה: "הבית נבנה ב-1990".`,
@@ -604,13 +875,31 @@ pas: {
     { t: `o`, a: `The thief was caught by the police.`, he: `הגנב נתפס על ידי המשטרה.`, x: `*was*, *caught* (הצורה השלישית של *catch*), ו-*by*.` },
     { t: `f`, q: `The windows was broken by the storm.`, bad: `was`, fix: `were`, he: `החלונות נשברו בגלל הסערה.`, x: `*windows* ברבים, ולכן *were broken*.` },
     { t: `c`, q: `The thief ___ to prison for two years.`, o: [`was sent`, `sent`, `was send`], he: `הגנב נשלח לכלא לשנתיים.`, x: `הגנב לא שלח, שלחו אותו: *was sent*.` },
-    { t: `c`, q: `Hebrew ___ from right to left.`, o: [`is written`, `writes`, `is write`], he: `עברית נכתבת מימין לשמאל.`, x: `כותבים אותה, ולכן סביל: *is written* (*write, wrote, written*).` }
+    { t: `c`, q: `Hebrew ___ from right to left.`, o: [`is written`, `writes`, `is write`], he: `עברית נכתבת מימין לשמאל.`, x: `כותבים אותה, ולכן סביל: *is written* (*write, wrote, written*).` },
+    { t: `c`, q: `This song ___ by a famous singer in 1985.`, o: [`was written`, `wrote`, `is written`], he: `השיר הזה נכתב על ידי זמר מפורסם ב-1985.`, x: `סביל בעבר: *was* + צורה שלישית (*written*).` },
+    { t: `c`, q: `Cars ___ in this factory.`, o: [`are made`, `make`, `are make`], he: `מכוניות מיוצרות במפעל הזה.`, x: `סביל בהווה: *are* + צורה שלישית (*made*).` },
+    { t: `c`, q: `The window ___ by the kids yesterday.`, o: [`was broken`, `broke`, `is broken`], he: `החלון נשבר על ידי הילדים אתמול.`, x: `סביל בעבר: *was* + צורה שלישית (*broken*).` },
+    { t: `c`, q: `The room ___ every day.`, o: [`is cleaned`, `cleans`, `is cleaning`], he: `החדר מנוקה כל יום.`, x: `החדר לא מנקה, מנקים אותו: סביל בהווה: *is* + צורה שלישית (*cleaned*).` },
+    { t: `c`, q: `The tickets can ___ online.`, o: [`be bought`, `bought`, `be buy`], he: `אפשר לקנות את הכרטיסים באינטרנט.`, x: `סביל עם מודאל: *can* + *be* + צורה שלישית (*bought*).` },
+    { t: `c`, q: `The pyramids ___ thousands of years ago.`, o: [`were built`, `built`, `was built`], he: `הפירמידות נבנו לפני אלפי שנים.`, x: `*The pyramids* זה רבים, ובעבר: *were built*.` },
+    { t: `c`, q: `This cake ___ by my grandmother.`, o: [`was made`, `made`, `was make`], he: `העוגה הזאת הוכנה על ידי סבתא שלי.`, x: `סביל בעבר: *was* + צורה שלישית (*made*).` },
+    { t: `c`, q: `Many languages ___ in India.`, o: [`are spoken`, `speak`, `are speak`], he: `מדברים הרבה שפות בהודו.`, x: `סביל בהווה ברבים: *are* + צורה שלישית (*spoken*).` },
+    { t: `c`, q: `The criminal ___ last night.`, o: [`was arrested`, `arrested`, `is arrest`], he: `הפושע נעצר אתמול בלילה.`, x: `סביל בעבר: *was* + צורה שלישית (*arrested*).` },
+    { t: `c`, q: `Phones must ___ off during the show.`, o: [`be turned`, `turned`, `be turn`], he: `חובה לכבות טלפונים במהלך ההופעה.`, x: `מודאל + *be* + צורה שלישית: *must be turned off*.` },
+    { t: `tf`, q: `The car was washed by my brother.`, ok: true, he: `המכונית נשטפה על ידי אחי.`, x: `*was* + צורה שלישית, ו-*by* למי שעשה. המשפט תקין.` },
+    { t: `tf`, q: `The letter was write by hand.`, ok: false, fix: `The letter was written by hand.`, x: `אחרי *was* צריך צורה שלישית: *written*.` },
+    { t: `tf`, q: `These houses was built last year.`, ok: false, fix: `These houses were built last year.`, x: `*These houses* זה רבים: *were built*.` },
+    { t: `tf`, q: `Rice is eaten all over the world.`, ok: true, he: `אוכלים אורז בכל העולם.`, x: `סביל בהווה: *is* + צורה שלישית (*eaten*). המשפט תקין.` },
+    { t: `f`, q: `The emails are send every morning.`, bad: `send`, fix: `sent`, he: `המיילים נשלחים כל בוקר.`, x: `אחרי *are* בסביל צריך צורה שלישית: *sent*.` },
+    { t: `f`, q: `The doors is locked at night.`, bad: `is`, fix: `are`, he: `הדלתות ננעלות בלילה.`, x: `*The doors* זה רבים: *are locked*.` },
+    { t: `o`, a: `The money was found under the bed.`, he: `הכסף נמצא מתחת למיטה.`, x: `סביל בעבר: *was* + צורה שלישית (*found*).` },
+    { t: `o`, a: `This room is used for meetings.`, he: `החדר הזה משמש לפגישות.`, x: `סביל בהווה: *is* + צורה שלישית (*used*).` }
   ]
 },
 
 ger: {
   name: `ing מול to`, en: `Gerund & Infinitive`,
-  desc: `enjoy doing, want to do. איזה פועל בא אחרי איזה.`,
+  desc: `*enjoy doing*, *want to do*. איזה פועל בא אחרי איזה.`,
   lesson: {
     title: `Gerund או Infinitive: ing או to?`,
     intro: `כשפועל בא אחרי פועל אחר, צריך לדעת באיזו צורה: *to do* או *doing*. זה תלוי בפועל הראשון.`,
@@ -641,13 +930,31 @@ ger: {
     { t: `f`, q: `He promised calling me.`, bad: `calling`, fix: `to call`, he: `הוא הבטיח להתקשר אליי.`, x: `אחרי *promise* בא *to* ופועל: *promised to call*.` },
     { t: `tf`, q: `I like swimming in the sea.`, ok: true, he: `אני אוהב לשחות בים.`, x: `אחרי *like* אפשר גם *ing* וגם *to*. תקין!` },
     { t: `c`, q: `She is interested in ___ French.`, o: [`learning`, `to learn`, `learn`], he: `היא מתעניינת בלימוד צרפתית.`, x: `אחרי מילת יחס (*in*) בא *ing*.` },
-    { t: `o`, a: `They need to leave before midnight.`, he: `הם צריכים לצאת לפני חצות.`, x: `*need* ואחריו *to* ופועל.` }
+    { t: `o`, a: `They need to leave before midnight.`, he: `הם צריכים לצאת לפני חצות.`, x: `*need* ואחריו *to* ופועל.` },
+    { t: `c`, q: `I hope ___ you soon.`, o: [`to see`, `seeing`, `see`], he: `אני מקווה לראות אותך בקרוב.`, x: `אחרי *hope* בא *to* + פועל.` },
+    { t: `c`, q: `She keeps ___ the same question.`, o: [`asking`, `to ask`, `ask`], he: `היא ממשיכה לשאול את אותה שאלה.`, x: `אחרי *keep* בא *ing*.` },
+    { t: `c`, q: `We plan ___ to Italy next summer.`, o: [`to travel`, `travelling`, `travel`], he: `אנחנו מתכננים לנסוע לאיטליה בקיץ הבא.`, x: `אחרי *plan* בא *to* + פועל.` },
+    { t: `c`, q: `He avoided ___ my question.`, o: [`answering`, `to answer`, `answer`], he: `הוא נמנע מלענות על השאלה שלי.`, x: `אחרי *avoid* בא *ing*.` },
+    { t: `c`, q: `I'm tired of ___ for the bus.`, o: [`waiting`, `to wait`, `wait`], he: `נמאס לי לחכות לאוטובוס.`, x: `אחרי מילת יחס (*of*) תמיד *ing*.` },
+    { t: `c`, q: `Would you like ___ something?`, o: [`to drink`, `drinking`, `drink`], he: `אתה רוצה לשתות משהו?`, x: `אחרי *would like* בא *to* + פועל.` },
+    { t: `c`, q: `___ English is fun.`, o: [`Learning`, `Learn`, `To learning`], he: `ללמוד אנגלית זה כיף.`, x: `פועל בתפקיד הנושא מקבל *ing*: *Learning English*.` },
+    { t: `c`, q: `My son is learning ___ a bike.`, o: [`to ride`, `riding`, `ride`], he: `הבן שלי לומד לרכוב על אופניים.`, x: `אחרי *learn* בא *to* + פועל.` },
+    { t: `c`, q: `She suggested ___ a movie.`, o: [`watching`, `to watch`, `watch`], he: `היא הציעה לראות סרט.`, x: `אחרי *suggest* בא *ing*.` },
+    { t: `c`, q: `Thank you for ___ me.`, o: [`helping`, `to help`, `help`], he: `תודה שעזרת לי.`, x: `אחרי מילת יחס (*for*) תמיד *ing*.` },
+    { t: `tf`, q: `I need to buy some milk.`, ok: true, he: `אני צריך לקנות חלב.`, x: `אחרי *need* בא *to* + פועל. המשפט תקין.` },
+    { t: `tf`, q: `He enjoys to cook for his family.`, ok: false, fix: `He enjoys cooking for his family.`, x: `אחרי *enjoy* בא *ing*: *enjoys cooking*.` },
+    { t: `tf`, q: `She started to cry.`, ok: true, he: `היא התחילה לבכות.`, x: `אחרי *start* מתאימים גם *to* וגם *ing*. המשפט תקין.` },
+    { t: `tf`, q: `Do you mind to wait a minute?`, ok: false, fix: `Do you mind waiting a minute?`, x: `אחרי *mind* בא *ing*: *mind waiting*.` },
+    { t: `f`, q: `I decided learning Spanish.`, bad: `learning`, fix: `to learn`, he: `החלטתי ללמוד ספרדית.`, x: `אחרי *decide* בא *to* + פועל: *decided to learn*.` },
+    { t: `f`, q: `She is afraid of fly.`, bad: `fly`, fix: `flying`, he: `היא מפחדת לטוס.`, x: `אחרי מילת יחס (*of*) תמיד *ing*: *afraid of flying*.` },
+    { t: `o`, a: `I practice playing the guitar every day.`, alt: [`Every day I practice playing the guitar.`], he: `אני מתאמן בנגינה בגיטרה כל יום.`, x: `אחרי *practice* בא *ing*: *practice playing*.` },
+    { t: `o`, a: `We want to go to the beach.`, he: `אנחנו רוצים ללכת לים.`, x: `אחרי *want* בא *to* + פועל.` }
   ]
 },
 
 rel: {
   name: `who / which / where`, en: `Relative Clauses`,
-  desc: `"ש..." באנגלית: who לאנשים, which לדברים, where למקומות.`,
+  desc: `"ש..." באנגלית: *who* לאנשים, *which* לדברים, *where* למקומות.`,
   lesson: {
     title: `Relative Clauses: who, which, that, where, whose`,
     intro: `בעברית יש מילה אחת: "ש..." ("האיש שגר..."). באנגלית בוחרים לפי מה שמתארים.`,
@@ -679,9 +986,164 @@ rel: {
     { t: `o`, a: `She is the woman who won the prize.`, he: `היא האישה שזכתה בפרס.`, x: `*who* מתאר אדם (*the woman*).` },
     { t: `c`, q: `Haifa is the city ___ I grew up.`, o: [`where`, `which`, `who`], he: `חיפה היא העיר שבה גדלתי.`, x: `"שבה" (מקום), ולכן *where*.` },
     { t: `f`, q: `Here is the photo who I took in Eilat.`, bad: `who`, fix: `which`, he: `הנה התמונה שצילמתי באילת.`, x: `תמונה היא חפץ, ולכן *which* (או *that*).` },
-    { t: `tf`, q: `The people who live here are very friendly.`, ok: true, he: `האנשים שגרים כאן חברותיים מאוד.`, x: `*people* הם אנשים, ולכן *who*. תקין!` }
+    { t: `tf`, q: `The people who live here are very friendly.`, ok: true, he: `האנשים שגרים כאן חברותיים מאוד.`, x: `*people* הם אנשים, ולכן *who*. תקין!` },
+    { t: `c`, q: `The woman ___ lives upstairs is a doctor.`, o: [`who`, `which`, `where`], he: `האישה שגרה למעלה היא רופאה.`, x: `לאנשים: *who*.` },
+    { t: `c`, q: `I lost the ring ___ my mother gave me.`, o: [`which`, `who`, `where`], he: `איבדתי את הטבעת שאמא שלי נתנה לי.`, x: `לחפצים: *which*.` },
+    { t: `c`, q: `This is the school ___ I studied.`, o: [`where`, `which`, `who`], he: `זה בית הספר שבו למדתי.`, x: `למקומות: *where*.` },
+    { t: `c`, q: `He's the boy ___ dog bit me.`, o: [`whose`, `who`, `who's`], he: `זה הילד שהכלב שלו נשך אותי.`, x: `"שהכלב שלו" = *whose dog*.` },
+    { t: `c`, q: `Do you know anyone ___ speaks Chinese?`, o: [`who`, `which`, `where`], he: `אתה מכיר מישהו שמדבר סינית?`, x: `לאנשים: *who*.` },
+    { t: `c`, q: `The cake ___ you made was delicious.`, o: [`that`, `who`, `where`], he: `העוגה שהכנת הייתה טעימה.`, x: `*that* מתאים לחפצים (כמו *which*).` },
+    { t: `c`, q: `That's the hotel ___ we stayed last summer.`, o: [`where`, `which`, `who`], he: `זה המלון שבו נשארנו בקיץ שעבר.`, x: `מקום ("שבו"): *where*.` },
+    { t: `c`, q: `The students ___ passed the test got a prize.`, o: [`who`, `which`, `whose`], he: `התלמידים שעברו את המבחן קיבלו פרס.`, x: `לאנשים: *who*.` },
+    { t: `c`, q: `I have a friend ___ mother is a famous singer.`, o: [`whose`, `who`, `which`], he: `יש לי חבר שאמא שלו זמרת מפורסמת.`, x: `"שאמא שלו" = *whose mother*.` },
+    { t: `c`, q: `Where is the box ___ was on the table?`, o: [`that`, `who`, `where`], he: `איפה הקופסה שהייתה על השולחן?`, x: `לחפצים: *that* (או *which*).` },
+    { t: `tf`, q: `The man who called you is my uncle.`, ok: true, he: `האיש שהתקשר אליך הוא הדוד שלי.`, x: `לאנשים: *who*. המשפט תקין.` },
+    { t: `tf`, q: `The movie which we saw it was amazing.`, ok: false, fix: `The movie which we saw was amazing.`, x: `לא חוזרים על הכינוי: בלי *it*.` },
+    { t: `tf`, q: `This is the park where we met.`, ok: true, he: `זה הפארק שבו נפגשנו.`, x: `מקום: *where*. המשפט תקין.` },
+    { t: `tf`, q: `The girl which sits next to me is very smart.`, ok: false, fix: `The girl who sits next to me is very smart.`, x: `לאנשים: *who*, לא *which*.` },
+    { t: `f`, q: `I like the shirt who you bought me.`, bad: `who`, fix: `which`, he: `אני אוהב את החולצה שקנית לי.`, x: `לחפצים: *which* (או *that*).` },
+    { t: `f`, q: `The city which I was born is very small.`, bad: `which`, fix: `where`, he: `העיר שבה נולדתי מאוד קטנה.`, x: `למקום ("שבה"): *where*.` },
+    { t: `o`, a: `I have a cousin who lives in Canada.`, he: `יש לי בן דוד שגר בקנדה.`, x: `לאנשים: *who*.` },
+    { t: `o`, a: `This is the cat that sleeps on my bed.`, he: `זה החתול שישן על המיטה שלי.`, x: `לבעלי חיים: *that* (או *which*).` }
   ]
 }
+
+},
+
+/* Chapter tests: their own questions, not taken from the levels. l = the topic (a level id). */
+exams: {
+
+boss1: [
+  { t: `c`, l: `be`, q: `Your keys ___ on the table.`, o: [`are`, `is`, `am`], he: `המפתחות שלך על השולחן.`, x: `*Your keys* זה רבים, ולכן *are*.` },
+  { t: `tf`, l: `be`, q: `My grandparents is very old.`, ok: false, fix: `My grandparents are very old.`, x: `*My grandparents* = הם (*they*), ולכן *are*.` },
+  { t: `c`, l: `be`, q: `___ it far from here?`, o: [`Is`, `Are`, `Does`], he: `זה רחוק מכאן?`, x: `שאלה עם *it* ותיאור (*far*) נפתחת ב-*Is*. אין כאן פועל אחר, ולכן לא *Does*.` },
+  { t: `f`, l: `be`, q: `This coffee are cold.`, bad: `are`, fix: `is`, he: `הקפה הזה קר.`, x: `*This coffee* = *it*, ולכן *is*.` },
+  { t: `o`, l: `be`, a: `I am not afraid of the dark.`, he: `אני לא מפחד מהחושך.`, x: `עם *I* בא *am*, ובשלילה *not* מיד אחריו.` },
+  { t: `tf`, l: `be`, q: `Dana and her brother are twins.`, ok: true, he: `דנה ואחיה תאומים.`, x: `שני אנשים = *they*, ולכן *are*. המשפט תקין.` },
+  { t: `c`, l: `be`, q: `The shops ___ closed on Saturday.`, o: [`are`, `is`, `be`], he: `החנויות סגורות בשבת.`, x: `*The shops* זה רבים, ולכן *are*.` },
+  { t: `c`, l: `ps`, q: `Noa ___ to music every day.`, o: [`listens`, `listen`, `listening`], he: `נועה מקשיבה למוזיקה כל יום.`, x: `*Noa* = *she*, ולכן *listens*.` },
+  { t: `c`, l: `ps`, q: `___ your parents work on Fridays?`, o: [`Do`, `Does`, `Are`], he: `ההורים שלך עובדים בימי שישי?`, x: `*your parents* זה רבים, ולכן *Do*.` },
+  { t: `f`, l: `ps`, q: `He go to school by bike.`, bad: `go`, fix: `goes`, he: `הוא נוסע לבית הספר באופניים.`, x: `*He* + *goes*: *go* נגמר ב-*o*, ולכן מקבל *es*.` },
+  { t: `tf`, l: `ps`, q: `The sun rises in the east.`, ok: true, he: `השמש זורחת במזרח.`, x: `עובדה קבועה = הווה פשוט. *The sun* = *it*, ולכן *rises*. המשפט תקין.` },
+  { t: `c`, l: `ps`, q: `My dad ___ how to cook.`, o: [`doesn't know`, `don't know`, `doesn't knows`], he: `אבא שלי לא יודע לבשל.`, x: `*My dad* = *he*, ולכן *doesn't*, ואחריו *know* בלי *s*.` },
+  { t: `o`, l: `ps`, a: `Does your sister like chocolate?`, he: `אחותך אוהבת שוקולד?`, x: `*Does* + נושא + פועל בסיסי (*like*, בלי *s*).` },
+  { t: `tf`, l: `ps`, q: `She fixs computers.`, ok: false, fix: `She fixes computers.`, x: `*fix* נגמר ב-*x*, ולכן מקבל *es*: *fixes*.` },
+  { t: `c`, l: `ps`, q: `Birds ___ south in winter.`, o: [`fly`, `flies`, `flys`], he: `ציפורים עפות דרומה בחורף.`, x: `*Birds* זה רבים, ולכן *fly*, בלי *s*.` },
+  { t: `c`, l: `pp`, q: `Shh! I ___ to the radio.`, o: [`am listening`, `listen`, `listening`], he: `שש! אני מקשיב לרדיו.`, x: `*Shh!* מראה שזה קורה עכשיו: *am listening*.` },
+  { t: `c`, l: `pp`, q: `What ___ you cooking? It smells great!`, o: [`are`, `do`, `is`], he: `מה אתה מבשל? זה מריח מעולה!`, x: `הווה מתמשך: *are* + *you* + *cooking*.` },
+  { t: `tf`, l: `pp`, q: `I am liking this song.`, ok: false, fix: `I like this song.`, x: `*like* הוא פועל מצב, ולכן אין *ing*: *I like*.` },
+  { t: `f`, l: `pp`, q: `The kids is playing outside.`, bad: `is`, fix: `are`, he: `הילדים משחקים בחוץ.`, x: `*The kids* זה רבים, ולכן *are playing*.` },
+  { t: `c`, l: `pp`, q: `She ___ a red dress today.`, o: [`is wearing`, `wears`, `wearing`], he: `היא לובשת שמלה אדומה היום.`, x: `מדובר במה שהיא לובשת היום, ולכן *is wearing*. (*wears* = בדרך כלל.)` },
+  { t: `o`, l: `pp`, a: `Are you waiting for someone?`, he: `אתה מחכה למישהו?`, x: `בשאלה *are* בא לפני הנושא: *Are you waiting*.` },
+  { t: `tf`, l: `pp`, q: `He is driving to Tel Aviv right now.`, ok: true, he: `הוא נוסע עכשיו לתל אביב.`, x: `*right now* + *is driving*. ב-*drive* ה-*e* נופלת. המשפט תקין.` },
+  { t: `c`, l: `pp`, q: `I usually ___ tea, but today I'm drinking coffee.`, o: [`drink`, `am drinking`, `drinking`], he: `בדרך כלל אני שותה תה, אבל היום אני שותה קפה.`, x: `*usually* = הרגל, ולכן הווה פשוט: *drink*.` },
+  { t: `c`, l: `art`, q: `I'd like ___ apple, please.`, o: [`an`, `a`, `the`], he: `אני רוצה תפוח, בבקשה.`, x: `*apple* מתחיל בתנועה, ולכן *an*.` },
+  { t: `c`, l: `art`, q: `My aunt is ___ dentist.`, o: [`a`, `an`, `—`], he: `הדודה שלי רופאת שיניים.`, x: `מקצוע תמיד בא עם *a / an*. *dentist* מתחיל בעיצור, ולכן *a*.` },
+  { t: `f`, l: `art`, q: `We live in an small apartment.`, bad: `an`, fix: `a`, he: `אנחנו גרים בדירה קטנה.`, x: `*small* מתחיל בעיצור, ולכן *a small apartment*.` },
+  { t: `tf`, l: `art`, q: `Look at the stars in the sky!`, ok: true, he: `תסתכל על הכוכבים בשמיים!`, x: `*the sky*: יש רק שמיים אחד. המשפט תקין.` },
+  { t: `c`, l: `art`, q: `I read ___ interesting article yesterday.`, o: [`an`, `a`, `—`], he: `קראתי מאמר מעניין אתמול.`, x: `*interesting* מתחיל בתנועה, ולכן *an*. מה שקובע זו המילה שמיד אחרי המילית.` },
+  { t: `o`, l: `art`, a: `There is a bird on the roof.`, he: `יש ציפור על הגג.`, x: `ציפור כלשהי, שמוזכרת בפעם הראשונה: *a bird*. הגג המסוים של הבית: *the roof*.` },
+  { t: `c`, l: `art`, q: `___ Dead Sea is very salty.`, o: [`The`, `A`, `—`], he: `ים המלח מלוח מאוד.`, x: `יש רק ים מלח אחד, ולכן *The Dead Sea*. שמות של ימים ונהרות באים עם *the*.` }
+],
+
+boss2: [
+  { t: `c`, l: `past`, q: `We ___ a lot of photos on our trip last year.`, o: [`took`, `taked`, `take`], he: `צילמנו הרבה תמונות בטיול שלנו בשנה שעברה.`, x: `*take* הוא פועל חריג: בעבר *took*.` },
+  { t: `f`, l: `past`, q: `She sended me a message last night.`, bad: `sended`, fix: `sent`, he: `היא שלחה לי הודעה אתמול בלילה.`, x: `*send* הוא פועל חריג: בעבר *sent*.` },
+  { t: `tf`, l: `past`, q: `I was very nervous before the exam.`, ok: true, he: `הייתי מאוד לחוץ לפני המבחן.`, x: `*I* + *was*. המשפט תקין.` },
+  { t: `c`, l: `past`, q: `They ___ in Tel Aviv when they were young.`, o: [`lived`, `live`, `lives`], he: `הם גרו בתל אביב כשהיו צעירים.`, x: `*when they were young* = עבר, ולכן *lived*.` },
+  { t: `c`, l: `past`, q: `The kids ___ very excited yesterday.`, o: [`were`, `was`, `did`], he: `הילדים היו מאוד נרגשים אתמול.`, x: `*The kids* זה רבים, ובעבר *were*.` },
+  { t: `o`, l: `past`, a: `I lost my wallet on the train.`, he: `איבדתי את הארנק שלי ברכבת.`, x: `*lose* הוא פועל חריג: בעבר *lost*.` },
+  { t: `tf`, l: `past`, q: `He drived to work yesterday.`, ok: false, fix: `He drove to work yesterday.`, x: `*drive* הוא פועל חריג: בעבר *drove*.` },
+  { t: `c`, l: `past`, q: `We ___ dinner at nine last night.`, o: [`ate`, `eated`, `eat`], he: `אכלנו ארוחת ערב בתשע אתמול בערב.`, x: `*eat* הוא פועל חריג: בעבר *ate*.` },
+  { t: `c`, l: `did`, q: `___ you remember to lock the door?`, o: [`Did`, `Were`, `Was`], he: `זכרת לנעול את הדלת?`, x: `שאלה בעבר עם פועל (*remember*): *Did* + נושא + פועל בסיסי.` },
+  { t: `c`, l: `did`, q: `She ___ like the food at the restaurant.`, o: [`didn't`, `wasn't`, `weren't`], he: `היא לא אהבה את האוכל במסעדה.`, x: `שלילה בעבר עם פועל: *didn't* + *like*.` },
+  { t: `f`, l: `did`, q: `Did they arrived on time?`, bad: `arrived`, fix: `arrive`, he: `הם הגיעו בזמן?`, x: `אחרי *Did* בא פועל בסיסי: *arrive*.` },
+  { t: `tf`, l: `did`, q: `The party wasn't fun.`, ok: true, he: `המסיבה לא הייתה כיפית.`, x: `"לא הייתה" ותיאור: *wasn't*, בלי *did*. המשפט תקין.` },
+  { t: `c`, l: `did`, q: `When ___ you start working here?`, o: [`did`, `were`, `are`], he: `מתי התחלת לעבוד כאן?`, x: `שאלה בעבר: *did* + נושא + פועל בסיסי (*start*).` },
+  { t: `o`, l: `did`, a: `Did you see the game last night?`, he: `ראית את המשחק אתמול בלילה?`, x: `*Did* + נושא + פועל בסיסי (*see*).` },
+  { t: `tf`, l: `did`, q: `Were you tired after the trip?`, ok: true, he: `היית עייף אחרי הטיול?`, x: `"היית" ותיאור: *Were you...?* בלי *did*. המשפט תקין.` },
+  { t: `c`, l: `did`, q: `A: Was it expensive? B: No, it ___.`, o: [`wasn't`, `didn't`, `isn't`], he: `א: זה היה יקר? ב: לא.`, x: `על שאלה עם *Was* עונים עם *was*: *No, it wasn't.*` },
+  { t: `c`, l: `fut`, q: `I'm hungry. I think I ___ make a sandwich.`, o: [`will`, `am`, `going`], he: `אני רעב. אני חושב שאכין כריך.`, x: `החלטה ברגע הדיבור: *will* + פועל בסיסי.` },
+  { t: `c`, l: `fut`, q: `My brother ___ get married in June. The date is set.`, o: [`is going to`, `will to`, `going to`], he: `אחי מתחתן ביוני. התאריך כבר נקבע.`, x: `תוכנית שכבר נקבעה: *is going to*.` },
+  { t: `tf`, l: `fut`, q: `If it is sunny tomorrow, we will go to the beach.`, ok: true, he: `אם יהיה שמשי מחר, נלך לים.`, x: `אחרי *if* בא הווה (*is*), ובחלק השני *will*. המשפט תקין.` },
+  { t: `f`, l: `fut`, q: `She won't to come with us.`, bad: `to`, fix: ``, he: `היא לא תבוא איתנו.`, x: `אחרי *won't* בא פועל בסיסי בלי *to*: *She won't come*.` },
+  { t: `o`, l: `fut`, a: `It is going to snow tonight.`, alt: [`Tonight it is going to snow.`], he: `עומד לרדת שלג הלילה.`, x: `*is going to* + פועל בסיסי (*snow*).` },
+  { t: `c`, l: `fut`, q: `Call me when you ___ at the airport.`, o: [`arrive`, `will arrive`, `arrived`], he: `תתקשר אליי כשתגיע לשדה התעופה.`, x: `אחרי *when* מדברים על העתיד בהווה: *when you arrive*.` },
+  { t: `tf`, l: `fut`, q: `I'll tell her when I will see her.`, ok: false, fix: `I'll tell her when I see her.`, x: `אחרי *when* לא שמים *will*: *when I see her*.` },
+  { t: `c`, l: `pf`, q: `I have ___ this book three times.`, o: [`read`, `readed`, `reading`], he: `קראתי את הספר הזה שלוש פעמים.`, x: `*read* היא גם הצורה השלישית: נכתבת אותו דבר, אבל נהגית "רֶד".` },
+  { t: `c`, l: `pf`, q: `She has been sick ___ Sunday.`, o: [`since`, `for`, `ago`], he: `היא חולה מאז יום ראשון.`, x: `*since* + נקודת התחלה (*Sunday*).` },
+  { t: `tf`, l: `pf`, q: `I have lost my phone last night.`, ok: false, fix: `I lost my phone last night.`, x: `עם *last night* (זמן מוגדר בעבר) רק עבר פשוט: *I lost*.` },
+  { t: `f`, l: `pf`, q: `We have went to that restaurant many times.`, bad: `went`, fix: `been`, he: `היינו במסעדה הזאת הרבה פעמים.`, x: `אחרי *have* באה צורה שלישית. ל"היינו שם" אומרים *have been*.` },
+  { t: `c`, l: `pf`, q: `___ she called you yet?`, o: [`Has`, `Have`, `Did`], he: `היא כבר התקשרה אליך?`, x: `*yet* בשאלה בא עם הווה מושלם. עם *she*: *Has*.` },
+  { t: `o`, l: `pf`, a: `I have known him for ten years.`, he: `אני מכיר אותו כבר עשר שנים.`, x: `משהו שנמשך עד עכשיו: *have known* + *for* + משך זמן.` },
+  { t: `c`, l: `pf`, q: `My parents ___ been married for 30 years.`, o: [`have`, `has`, `are`], he: `ההורים שלי נשואים כבר 30 שנה.`, x: `*My parents* זה רבים, ולכן *have* + *been*.` }
+],
+
+boss3: [
+  { t: `o`, l: `wo`, a: `She usually takes the bus to work.`, he: `היא בדרך כלל נוסעת לעבודה באוטובוס.`, x: `*usually* בא לפני הפועל הראשי (*takes*).` },
+  { t: `c`, l: `wo`, q: `I ___.`, o: [`love Italian food very much`, `love very much Italian food`, `very much love food Italian`], he: `אני מאוד אוהב אוכל איטלקי.`, x: `המושא מיד אחרי הפועל (*love Italian food*), ושם התואר לפני שם העצם. *very much* בסוף.` },
+  { t: `tf`, l: `wo`, q: `We visited a museum interesting.`, ok: false, fix: `We visited an interesting museum.`, x: `שם התואר לפני שם העצם. ושימו לב: *interesting* מתחיל בתנועה, ולכן *an*.` },
+  { t: `c`, l: `wo`, q: `___ dinner?`, o: [`What are you cooking for`, `What you are cooking for`, `What cooking you are for`], he: `מה אתה מבשל לארוחת ערב?`, x: `בשאלה: מילת שאלה, פועל עזר (*are*), נושא, פועל.` },
+  { t: `o`, l: `wo`, a: `My grandmother is always happy to see us.`, he: `סבתא שלי תמיד שמחה לראות אותנו.`, x: `עם *be* מילת התדירות באה אחריו: *is always*.` },
+  { t: `tf`, l: `wo`, q: `I go to the gym on Mondays.`, ok: true, he: `אני הולך לחדר כושר בימי שני.`, x: `נושא, פועל, מקום, ובסוף זמן. המשפט תקין.` },
+  { t: `c`, l: `wo`, q: `He ___ his homework on time.`, o: [`never finishes`, `finishes never`, `never finish`], he: `הוא אף פעם לא מסיים את שיעורי הבית בזמן.`, x: `*never* לפני הפועל. ועם *he* הפועל מקבל *es*: *finishes*.` },
+  { t: `tf`, l: `wo`, q: `He bought yesterday a new phone.`, ok: false, fix: `He bought a new phone yesterday.`, x: `לא מפרידים בין הפועל (*bought*) למושא (*a new phone*). הזמן בא בסוף.` },
+  { t: `c`, l: `prep`, q: `The concert starts ___ 8:30.`, o: [`at`, `on`, `in`], he: `ההופעה מתחילה ב-8:30.`, x: `שעה: *at*.` },
+  { t: `c`, l: `prep`, q: `I usually visit my grandmother ___ Saturdays.`, o: [`on`, `in`, `at`], he: `אני בדרך כלל מבקר את סבתא שלי בשבתות.`, x: `ימים: *on*.` },
+  { t: `f`, l: `prep`, q: `I'll meet you on the entrance.`, bad: `on`, fix: `at`, he: `אפגוש אותך בכניסה.`, x: `בנקודה: *at the entrance*.` },
+  { t: `tf`, l: `prep`, q: `He started his new job in September.`, ok: true, he: `הוא התחיל את העבודה החדשה שלו בספטמבר.`, x: `חודש: *in*. המשפט תקין.` },
+  { t: `c`, l: `prep`, q: `The plane lands ___ midnight.`, o: [`at`, `in`, `on`], he: `המטוס נוחת בחצות.`, x: `נקודת זמן: *at midnight* (כמו *at noon*).` },
+  { t: `o`, l: `prep`, a: `Please put the milk in the fridge.`, he: `בבקשה שים את החלב במקרר.`, x: `בתוך: *in the fridge*.` },
+  { t: `tf`, l: `prep`, q: `My birthday is on June.`, ok: false, fix: `My birthday is in June.`, x: `חודש לבד: *in June*. (*on* רק עם תאריך: *on June 5th*.)` },
+  { t: `c`, l: `pron`, q: `Noa is my friend. I see ___ every day.`, o: [`her`, `she`, `hers`], he: `נועה חברה שלי. אני רואה אותה כל יום.`, x: `אחרי פועל בא כינוי מושא: *her*.` },
+  { t: `c`, l: `pron`, q: `This pizza is for you and ___.`, o: [`me`, `I`, `my`], he: `הפיצה הזאת בשבילך ובשבילי.`, x: `אחרי מילת יחס (*for*) בא כינוי מושא: *me*.` },
+  { t: `f`, l: `pron`, q: `The cat is licking it's paw.`, bad: `it's`, fix: `its`, he: `החתול מלקק את הכפה שלו.`, x: `שייכות: *its*. *it's* = *it is*.` },
+  { t: `tf`, l: `pron`, q: `They're coming to dinner tonight.`, ok: true, he: `הם באים לארוחת ערב הערב.`, x: `*They're* = *They are*. המשפט תקין.` },
+  { t: `c`, l: `pron`, q: `Whose phone is this? Is it ___?`, o: [`yours`, `your`, `you're`], he: `של מי הטלפון הזה? הוא שלך?`, x: `לבד, בלי שם עצם: *yours*.` },
+  { t: `o`, l: `pron`, a: `We told them about our trip.`, he: `סיפרנו להם על הטיול שלנו.`, x: `נושא: *We*. מושא: *them*. שייכות: *our*.` },
+  { t: `c`, l: `pron`, q: `My brother and ___ love football.`, o: [`I`, `me`, `mine`], he: `אחי ואני אוהבים כדורגל.`, x: `בתפקיד הנושא: *I*. בדיקה: *I love football*, לא *me love*.` },
+  { t: `c`, l: `qty`, q: `How ___ eggs do we need for the cake?`, o: [`many`, `much`, `little`], he: `כמה ביצים אנחנו צריכים לעוגה?`, x: `*eggs* סופרים: *How many*.` },
+  { t: `c`, l: `qty`, q: `There isn't ___ coffee left.`, o: [`much`, `many`, `a few`], he: `לא נשאר הרבה קפה.`, x: `*coffee* לא סופרים, ובשלילה: *much*.` },
+  { t: `tf`, l: `qty`, q: `I need an information about the trip.`, ok: false, fix: `I need some information about the trip.`, x: `*information* לא סופרים: אין *an information*. אומרים *some information*.` },
+  { t: `c`, l: `qty`, q: `Do you have ___ brothers or sisters?`, o: [`any`, `some`, `much`], he: `יש לך אחים או אחיות?`, x: `בשאלה: *any*.` },
+  { t: `f`, l: `qty`, q: `I saw three mouses in the kitchen.`, bad: `mouses`, fix: `mice`, he: `ראיתי שלושה עכברים במטבח.`, x: `רבים חריג: *mouse* ← *mice*.` },
+  { t: `o`, l: `qty`, a: `We need a few more chairs.`, he: `אנחנו צריכים עוד כמה כיסאות.`, x: `*chairs* סופרים: *a few*.` },
+  { t: `tf`, l: `qty`, q: `The news is good today.`, ok: true, he: `החדשות טובות היום.`, x: `*news* לא סופרים, ולכן *is*, למרות ה-*s* בסוף. המשפט תקין.` },
+  { t: `c`, l: `qty`, q: `I brush my ___ twice a day.`, o: [`teeth`, `tooths`, `tooth`], he: `אני מצחצח שיניים פעמיים ביום.`, x: `רבים חריג: *tooth* ← *teeth*.` }
+],
+
+boss4: [
+  { t: `c`, l: `comp`, q: `This box is ___ than that one.`, o: [`lighter`, `more light`, `lightest`], he: `הקופסה הזאת קלה יותר מההיא.`, x: `מילה קצרה: *light* ← *lighter*.` },
+  { t: `tf`, l: `comp`, q: `This is the most good pizza in town.`, ok: false, fix: `This is the best pizza in town.`, x: `חריג: *good* ← *the best*.` },
+  { t: `c`, l: `comp`, q: `Your bag is ___ mine.`, o: [`as big as`, `as big than`, `bigger as`], he: `התיק שלך גדול כמו שלי.`, x: `שוויון: *as* + תואר + *as*.` },
+  { t: `o`, l: `comp`, a: `Russia is the biggest country in the world.`, he: `רוסיה היא המדינה הכי גדולה בעולם.`, x: `"הכי" = *the biggest* (ה-*g* מוכפלת).` },
+  { t: `f`, l: `comp`, q: `Today is more colder than yesterday.`, bad: `more`, fix: ``, he: `היום קר יותר מאתמול.`, x: `לא משלבים את שתי הדרכים: *colder* לבד, בלי *more*.` },
+  { t: `c`, l: `mod`, q: `You ___ smoke here. It's a hospital.`, o: [`mustn't`, `don't have to`, `should`], he: `אסור לעשן כאן. זה בית חולים.`, x: `אסור: *mustn't*.` },
+  { t: `c`, l: `mod`, q: `___ you help me carry these bags?`, o: [`Could`, `Do`, `Should to`], he: `תוכל לעזור לי לסחוב את התיקים האלה?`, x: `בקשה מנומסת: *Could you...?* (או *Can you...?*).` },
+  { t: `tf`, l: `mod`, q: `I don't have to go to school tomorrow. It's a holiday.`, ok: true, he: `אני לא צריך ללכת לבית הספר מחר. זה חג.`, x: `לא חייבים: *don't have to*. המשפט תקין.` },
+  { t: `f`, l: `mod`, q: `She can to speak four languages.`, bad: `to`, fix: ``, he: `היא יודעת לדבר ארבע שפות.`, x: `אחרי *can* אין *to*.` },
+  { t: `o`, l: `mod`, a: `You should go to bed early tonight.`, he: `כדאי שתלך לישון מוקדם הלילה.`, x: `עצה: *should* + פועל בסיסי.` },
+  { t: `c`, l: `cond`, q: `If you ___ the button, the door opens.`, o: [`press`, `will press`, `pressed`], he: `אם לוחצים על הכפתור, הדלת נפתחת.`, x: `תנאי אפס: הווה בשני החלקים.` },
+  { t: `c`, l: `cond`, q: `If I had a dog, I ___ walk it every day.`, o: [`would`, `will`, `am`], he: `אם היה לי כלב, הייתי מוציא אותו לטיול כל יום.`, x: `תנאי שני: *If* + עבר, ואחר כך *would*.` },
+  { t: `tf`, l: `cond`, q: `If you will come early, we can talk.`, ok: false, fix: `If you come early, we can talk.`, x: `בחלק של *if* לא שמים *will*.` },
+  { t: `c`, l: `cond`, q: `She ___ angry if she finds out.`, o: [`will be`, `would be`, `is being`], he: `היא תכעס אם היא תגלה.`, x: `תנאי ראשון: *if* + הווה (*finds*), ובחלק השני *will*.` },
+  { t: `o`, l: `cond`, a: `If I were taller, I would play basketball.`, alt: [`I would play basketball if I were taller.`], he: `אם הייתי גבוה יותר, הייתי משחק כדורסל.`, x: `תנאי שני: *If I were*, ואחר כך *would* + פועל.` },
+  { t: `c`, l: `pas`, q: `This house ___ by my grandfather.`, o: [`was built`, `built`, `is build`], he: `הבית הזה נבנה על ידי סבא שלי.`, x: `סביל בעבר: *was built*, ו-*by* למי שבנה.` },
+  { t: `f`, l: `pas`, q: `English is teach in every school.`, bad: `teach`, fix: `taught`, he: `מלמדים אנגלית בכל בית ספר.`, x: `סביל: *is* + צורה שלישית: *taught*.` },
+  { t: `tf`, l: `pas`, q: `The food was cooked by a famous chef.`, ok: true, he: `האוכל בושל על ידי שף מפורסם.`, x: `*was* + צורה שלישית + *by*. המשפט תקין.` },
+  { t: `c`, l: `pas`, q: `These photos ___ in Paris.`, o: [`were taken`, `was taken`, `took`], he: `התמונות האלה צולמו בפריז.`, x: `*These photos* זה רבים: *were* + צורה שלישית (*taken*).` },
+  { t: `o`, l: `pas`, a: `The game was cancelled because of the rain.`, he: `המשחק בוטל בגלל הגשם.`, x: `סביל בעבר: *was* + צורה שלישית (*cancelled*).` },
+  { t: `c`, l: `ger`, q: `I promise ___ late again.`, o: [`not to be`, `not being`, `to not being`], he: `אני מבטיח לא לאחר שוב.`, x: `אחרי *promise* בא *to* + פועל. בשלילה: *not to be*.` },
+  { t: `c`, l: `ger`, q: `He is good at ___ jokes.`, o: [`telling`, `to tell`, `tell`], he: `הוא טוב בלספר בדיחות.`, x: `אחרי מילת יחס (*at*) תמיד *ing*.` },
+  { t: `tf`, l: `ger`, q: `I'm looking forward to meet you.`, ok: false, fix: `I'm looking forward to meeting you.`, x: `ב-*look forward to* ה-*to* היא מילת יחס, ולכן *meeting*.` },
+  { t: `f`, l: `ger`, q: `We enjoyed swim in the lake.`, bad: `swim`, fix: `swimming`, he: `נהנינו לשחות באגם.`, x: `אחרי *enjoy* בא *ing*: *swimming* (ה-*m* מוכפלת).` },
+  { t: `o`, l: `ger`, a: `She wants to become a doctor.`, he: `היא רוצה להיות רופאה.`, x: `אחרי *want* בא *to* + פועל.` },
+  { t: `c`, l: `rel`, q: `The man ___ car was stolen called the police.`, o: [`whose`, `who`, `which`], he: `האיש שהמכונית שלו נגנבה התקשר למשטרה.`, x: `"שהמכונית שלו" = *whose car*.` },
+  { t: `c`, l: `rel`, q: `This is the beach ___ we go every summer.`, o: [`where`, `which`, `who`], he: `זה החוף שאליו אנחנו הולכים כל קיץ.`, x: `מקום: *where*.` },
+  { t: `tf`, l: `rel`, q: `The phone that I bought last week is broken.`, ok: true, he: `הטלפון שקניתי בשבוע שעבר מקולקל.`, x: `*that* מתאים לחפצים. המשפט תקין.` },
+  { t: `f`, l: `rel`, q: `The pizza that we ordered it was cold.`, bad: `it`, fix: ``, he: `הפיצה שהזמנו הייתה קרה.`, x: `לא חוזרים על הכינוי: בלי *it*.` },
+  { t: `o`, l: `rel`, a: `Do you know the girl who is singing?`, he: `אתה מכיר את הבחורה ששרה?`, x: `לאנשים: *who*.` }
+]
 
 }
 };

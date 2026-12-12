@@ -1,7 +1,7 @@
 /* Offline support for the grammar game only.
    Its scope is this folder, so it never touches other pages on the same site,
    and it only manages caches whose names start with "grammar-quest-". */
-const CACHE = 'grammar-quest-v2';
+const CACHE = 'grammar-quest-v3';
 const FILES = ['./', 'index.html', 'style.css', 'data.js', 'voice/voice.js', 'game.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

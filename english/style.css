@@ -281,6 +281,7 @@ mark{background:linear-gradient(transparent 14%,var(--hl) 14%,var(--hl) 88%,tran
 .ns-desc{font-size:17px;margin:0 0 12px}
 .ns-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px;margin-bottom:16px}
 .ns-meta .mini .ic{width:20px;height:20px}
+.ns-pool{margin:-8px 0 16px;color:var(--mute);font-size:14px}
 .ns-lock{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:15px}
 .ns-lock .ic{width:20px;height:20px;color:var(--mute)}
 .ns-btns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}

@@ -6,6 +6,7 @@ const D = window.GQ_DATA;
 const KEY = 'grammarQuest.v1';
 const ROW = 118;                 // vertical distance between map nodes
 const LEVEL_Q = 10, BOSS_Q = 12, PRACTICE_Q = 10;
+const OLD_Q = 12;   // questions per level in the first version (saved progress from then is migrated in load())
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -35,21 +36,31 @@ D.chapters.forEach((ch, ci) => {
     const L = D.levels[lid];
     L.id = lid;
     L.qs.forEach((q, i) => { q.id = lid + '-' + i; q.lvl = lid; QBY[q.id] = q; });
-    NODES.push({ id: lid, kind: 'level', ch: ci, L, num: ++num, name: L.name });
+    NODES.push({ id: lid, kind: 'level', ch: ci, L, num: ++num, name: L.name, pool: L.qs });
   });
-  NODES.push({ id: 'boss' + (ci + 1), kind: 'boss', ch: ci, levels: ch.levels, name: ch.boss });
+  // a chapter test has its own questions (D.exams), not the ones from the levels; q.l is the topic
+  const bid = 'boss' + (ci + 1), exam = (D.exams && D.exams[bid]) || [];
+  exam.forEach((q, i) => { q.id = bid + '-' + i; q.lvl = q.l; QBY[q.id] = q; });
+  NODES.push({ id: bid, kind: 'boss', ch: ci, levels: ch.levels, name: ch.boss, pool: exam.length ? exam : ch.levels.flatMap(l => D.levels[l].qs) });
 });
 const MAX_STARS = NODES.length * 3;
 
 /* ---------- saved progress ---------- */
-const fresh = () => ({ v: 1, done: {}, mistakes: [], seen: {}, sound: true, unlockAll: false, streak: { last: '', n: 0 } });
+const fresh = () => ({ v: 2, done: {}, mistakes: [], seen: {}, served: {}, sound: true, unlockAll: false, streak: { last: '', n: 0 } });
 let P = fresh();
 function load(hot) {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
-  if (!saved && hot && hot.v === 1) saved = hot;
+  if (!saved && hot && hot.v >= 1) saved = hot;
   P = Object.assign(fresh(), saved || {});
   P.mistakes = (P.mistakes || []).filter(id => QBY[id]);
+  if (!P.served || typeof P.served !== 'object') P.served = {};
+  for (const k of Object.keys(P.served)) P.served[k] = (Array.isArray(P.served[k]) ? P.served[k] : []).filter(id => QBY[id]);
+  if ((P.v || 1) < 2) {
+    // version 1 had only the first OLD_Q questions of each level: count them as seen in levels already played, so the new ones come first
+    NODES.forEach(n => { if (n.kind === 'level' && P.done[n.id] && !P.served[n.id]) P.served[n.id] = n.pool.slice(0, OLD_Q).map(q => q.id); });
+    P.v = 2;
+  }
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* private mode: keep going in memory */ } }
 const isOpen = i => P.unlockAll || i === 0 || !!P.done[NODES[i - 1].id];
@@ -383,14 +394,16 @@ function openSheet(i) {
   const disc = `<span class="ns-disc ${n.kind === 'boss' ? 'boss' : ''} ${st ? 'done' : ''} ${open ? '' : 'locked'}">${!open ? ic('lock') : n.kind === 'boss' ? ic('trophy') : n.num}</span>`;
   const sub = n.kind === 'boss' ? `פרק ${n.ch + 1}: ${D.chapters[n.ch].name}` : n.L.en;
   const desc = n.kind === 'boss'
-    ? `מבחן מסכם על כל הנושאים בפרק: ${BOSS_Q} שאלות מעורבבות, שעון לכל שאלה ו-3 לבבות. בלי הצצה בחוק!`
+    ? `מבחן מסכם על כל הנושאים בפרק, עם שאלות חדשות שלא הופיעו בשלבים: ${BOSS_Q} שאלות, שעון לכל שאלה ו-3 לבבות. בלי הצצה בחוק!`
     : n.L.desc;
   const meta = st ? `${miniStars(st.stars)}<span>שיא: ${st.best} נקודות</span>` : `<span>${n.kind === 'boss' ? BOSS_Q : LEVEL_Q} שאלות · 3 לבבות</span>`;
+  const total = n.pool.length, left = unseenCount(n);
+  const pool = left === total ? `${total} שאלות במאגר. כל משחק מביא שאלות שעוד לא ראית` : left > 0 ? `${left} מתוך ${total} השאלות עוד לא ראית` : `ראית את כל ${total} השאלות, אז מתחיל סבב חדש`;
   const lock = open ? '' : `<div class="ns-lock">${ic('lock')}<span>נעול. סיים את השלב הקודם כדי לפתוח.${n.kind === 'level' ? ' את השיעור אפשר לקרוא כבר עכשיו.' : ''}</span></div>`;
   let btns;
   if (n.kind === 'boss') btns = `<div class="ns-btns one"><button class="btn primary big" data-act="play" ${open ? '' : 'disabled'}>${ic('clock')}${st ? 'שוב למבחן' : 'למבחן'}</button></div>`;
   else btns = `<div class="ns-btns"><button class="btn" data-act="lesson">${ic('book')}שיעור</button><button class="btn primary" data-act="play" ${open ? '' : 'disabled'}>${ic('play')}${st ? 'שחק שוב' : 'שחק'}</button></div>`;
-  $('#sheetBody').innerHTML = `<div class="ns-head">${disc}<div><h3>${esc(n.name)}</h3><p dir="auto">${esc(sub)}</p></div></div><p class="ns-desc">${heT(desc)}</p><div class="ns-meta">${meta}</div>${lock}${btns}`;
+  $('#sheetBody').innerHTML = `<div class="ns-head">${disc}<div><h3>${esc(n.name)}</h3><p dir="auto">${esc(sub)}</p></div></div><p class="ns-desc">${heT(desc)}</p><div class="ns-meta">${meta}</div><p class="ns-pool">${pool}</p>${lock}${btns}`;
   $('#sheetBody').onclick = e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     closeModal('nodeSheet');
@@ -429,15 +442,33 @@ $('#lsGo').onclick = () => { if (lessonIdx >= 0 && isOpen(lessonIdx)) startRun('
 
 /* ---------- a run (one level / test / practice) ---------- */
 let R = null;
+/* Questions not served yet in this round come first, so playing again brings new ones.
+   When every question was served, a new round starts. A test spreads its questions over its topics. */
+function spread(list, n) {
+  const groups = {};
+  shuffle(list.slice()).forEach(q => (groups[q.lvl] = groups[q.lvl] || []).push(q));
+  const gs = shuffle(Object.values(groups)), out = [];
+  while (out.length < n && gs.some(g => g.length)) gs.forEach(g => { if (g.length && out.length < n) out.push(g.pop()); });
+  return out;
+}
+function pickQs(node, n) {
+  const served = new Set(P.served[node.id] || []);
+  const unseen = node.pool.filter(q => !served.has(q.id));
+  if (unseen.length >= n) return shuffle(spread(unseen, n));
+  P.served[node.id] = [];   // new round: what is left of the old one, topped up from the questions already seen
+  return shuffle(unseen.concat(spread(node.pool.filter(q => served.has(q.id)), n - unseen.length)));
+}
+function markServed(q) {
+  const s = P.served[R.node.id] || (P.served[R.node.id] = []);
+  if (!s.includes(q.id)) s.push(q.id);
+}
+const unseenCount = n => { const s = new Set(P.served[n.id] || []); return n.pool.filter(q => !s.has(q.id)).length; };
 function startRun(kind, idx) {
   openModals().forEach(w => closeModal(w.id));
   const node = idx != null ? NODES[idx] : null;
   let qs;
-  if (kind === 'level') qs = shuffle(node.L.qs.slice()).slice(0, LEVEL_Q);
-  else if (kind === 'boss') {
-    const per = Math.ceil(BOSS_Q / node.levels.length);
-    qs = shuffle(node.levels.flatMap(l => shuffle(D.levels[l].qs.slice()).slice(0, per))).slice(0, BOSS_Q);
-  } else qs = shuffle(P.mistakes.map(id => QBY[id]).filter(Boolean)).slice(0, PRACTICE_Q);
+  if (kind === 'level' || kind === 'boss') qs = pickQs(node, kind === 'boss' ? BOSS_Q : LEVEL_Q);
+  else qs = shuffle(P.mistakes.map(id => QBY[id]).filter(Boolean)).slice(0, PRACTICE_Q);
   FX.clear();
   R = { kind, idx, node, qs, i: 0, hearts: 3, miss: 0, right: 0, score: 0, combo: 0, best: 0, wrong: [], again: new Set(), cleared: 0 };
   $('#play').dataset.kind = kind;
@@ -601,6 +632,7 @@ function judge(ok, why) {
   R.locked = true;
   stopTimer();
   const q = R.q, card = $('#card');
+  if (R.kind !== 'practice') { markServed(q); save(); }   // seen: next time this level brings other questions first
   if (ok) {
     R.right++; R.combo++; R.best = Math.max(R.best, R.combo);
     const mult = R.combo >= 6 ? 3 : R.combo >= 3 ? 2 : 1;
