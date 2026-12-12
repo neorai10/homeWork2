@@ -93,8 +93,8 @@ function silentWav() {   // 0.1 s of silence, made here so no sound file is need
 /* Phones only allow sound from inside a tap, so every tap wakes the audio.
    On iPhone, Web Audio is muted by the silent switch: asking for the "playback" audio session
    (or, on older iOS, keeping a silent <audio> element playing) lets the game sounds through. */
-function unlockAudio() {
-  if (!P.sound) return;
+function unlockAudio(force) {
+  if (!P.sound && force !== true) return;   // force: the read-aloud button plays even when game sounds are off
   const a = ac(); if (!a) return;
   if (!unlocked) {
     unlocked = true;
@@ -131,24 +131,76 @@ const SFX = {
 const sfx = (n, ...a) => { if (P.sound) try { SFX[n](...a); } catch (e) { /* audio blocked */ } };
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* no vibration */ } };
 
-/* ---------- speech (English sentences) ---------- */
+/* ---------- speech (English sentences) ----------
+   Every sentence in the game is recorded in voice/ (a natural female voice, see voice/voice.js).
+   The clips play through Web Audio, so they need no extra tap and follow the iPhone settings above.
+   The phone's own voice is only a fallback, e.g. offline for a clip that was never loaded. */
+const VOICE = window.GQ_VOICE || {};
+const hasWebAudio = !!(window.AudioContext || window.webkitAudioContext);
 const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const canSay = canSpeak || (hasWebAudio && Object.keys(VOICE).length > 0);
+const voiceKey = t => plain(t).replace(/(^|\s)[AB]: /g, '$1').replace(/\s+/g, ' ').trim();
+const clips = new Map();   // sentence -> Promise of the MP3 bytes, then of the decoded AudioBuffer
+let clipSrc = null, sayN = 0;
+function fetchClip(k) {
+  if (!VOICE[k]) return null;
+  if (!clips.has(k)) {
+    const p = fetch(`voice/${VOICE[k]}.mp3`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); });
+    p.catch(() => clips.delete(k));
+    clips.set(k, p);
+  }
+  return clips.get(k);
+}
+const preloadSay = list => { if (hasWebAudio) list.forEach(t => { const p = fetchClip(voiceKey(t)); if (p) p.catch(() => {}); }); };
+function stopClip() { if (clipSrc) { try { clipSrc.stop(); } catch (e) { /* already ended */ } clipSrc = null; } }
+function stopVoice() {
+  stopClip();
+  if (canSpeak) try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+}
+async function playClip(k, n) {
+  const a = ac(); if (!a) throw new Error('no Web Audio');
+  let buf = await fetchClip(k);
+  if (!(buf instanceof AudioBuffer)) {
+    // slice: decoding takes the bytes away, and a second tap may still need them
+    buf = await new Promise((ok, no) => a.decodeAudioData(buf.slice(0), ok, no));
+    clips.set(k, Promise.resolve(buf));
+  }
+  if (n !== sayN) return;   // a newer sentence was tapped meanwhile
+  stopVoice();
+  const src = clipSrc = a.createBufferSource();
+  src.buffer = buf; src.connect(a.destination); src.start();
+  src.onended = () => { if (clipSrc === src) clipSrc = null; };
+}
+function speak(text) {
+  const k = voiceKey(text), n = ++sayN;
+  unlockAudio(true);
+  if (hasWebAudio && VOICE[k]) playClip(k, n).catch(() => { if (n === sayN) speakTTS(k); });
+  else speakTTS(k);
+}
+
+/* fallback: the phone's built-in voice; prefer natural-sounding female English voices */
 let voices = [];
 if (canSpeak) {
   const getV = () => { voices = speechSynthesis.getVoices(); };
   getV(); try { speechSynthesis.addEventListener('voiceschanged', getV); } catch (e) { /* old browser */ }
 }
+function pickVoice() {
+  const score = v => (/^en[-_]US/i.test(v.lang) ? 3 : 0)
+    + (/natural|neural|premium|enhanced|online|wavenet/i.test(v.name) ? 8 : 0)
+    + (/samantha|\bava\b|allison|susan|\bzoe\b|joelle|nicky|\baria\b|jenny|michelle|google us english|female|karen|moira|serena|tessa/i.test(v.name) ? 6 : 0)
+    - (/compact|eloquence|\bmale\b|fred|albert|daniel|\balex\b|aaron|arthur|gordon|rishi|reed|rocko|grandpa|eddy|ralph|junior|bad news|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox/i.test(v.name) ? 12 : 0);
+  return voices.filter(v => /^en/i.test(v.lang)).sort((a, b) => score(b) - score(a))[0];
+}
 let utter = null;   // keep a reference: some browsers drop an utterance that gets garbage-collected mid-sentence
-function speak(text) {
+function speakTTS(text) {
   if (!canSpeak) { toast('הדפדפן הזה לא יודע להקריא'); return; }
   try {
-    unlockAudio();
     const s = window.speechSynthesis;
     if (!voices.length) voices = s.getVoices();
-    const u = utter = new SpeechSynthesisUtterance(plain(text).replace(/^A: |B: /g, ''));
+    stopClip();
+    const u = utter = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US'; u.rate = 0.92; u.volume = 1;
-    const v = voices.find(v => /^en[-_]US/i.test(v.lang) && /google|samantha|natural/i.test(v.name)) || voices.find(v => /^en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-    if (v) u.voice = v;
+    const v = pickVoice(); if (v) u.voice = v;
     u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') toast('הטלפון לא הצליח להקריא באנגלית'); };
     // cancelling and speaking in the same moment makes some phones drop the new sentence
     if (s.speaking || s.pending) { s.cancel(); setTimeout(() => s.speak(u), 80); } else s.speak(u);
@@ -355,7 +407,7 @@ function lessonHTML(L) {
   return `<p class="ls-intro">${heT(s.intro)}</p>
     <ol class="rules">${s.rules.map(r => `<li>${heT(r)}</li>`).join('')}</ol>
     <h3 class="ls-h">דוגמאות</h3>
-    <div class="exs">${s.ex.map(([en, he]) => `<div class="ex"><p class="ex-en" dir="ltr">${enT(en)}</p><p class="ex-he">${heT(he)}</p>${canSpeak ? `<button class="icon-btn say" data-say="${esc(plain(en))}" aria-label="השמע">${ic('speaker')}</button>` : ''}</div>`).join('')}</div>
+    <div class="exs">${s.ex.map(([en, he]) => `<div class="ex"><p class="ex-en" dir="ltr">${enT(en)}</p><p class="ex-he">${heT(he)}</p>${canSay ? `<button class="icon-btn say" data-say="${esc(plain(en))}" aria-label="השמע">${ic('speaker')}</button>` : ''}</div>`).join('')}</div>
     <div class="tip"><b>טיפ למי שחושב בעברית</b><p>${heT(s.tip)}</p></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) speak(b.dataset.say); });
@@ -366,6 +418,7 @@ function openLesson(i) {
   $('#lsKicker').innerHTML = `שלב ${n.num} · <bdi dir="ltr">${esc(n.L.en)}</bdi>`;
   $('#lsTitle').textContent = n.L.lesson.title;
   $('#lsBody').innerHTML = lessonHTML(n.L);
+  preloadSay(n.L.lesson.ex.map(e => e[0]));
   $('#lsGo').textContent = isOpen(i) ? 'יאללה, לתרגול' : 'חזרה למפה';
   P.seen[n.id] = 1; save();
   show('lesson');
@@ -601,7 +654,8 @@ function showFb(ok, q, why) {
   $('#fbTitle').textContent = why === 'time' ? 'נגמר הזמן!' : ok ? pick(PRAISE) : pick(OOPS);
   $('#fbAns').innerHTML = `<small>${ok ? 'המשפט' : 'המשפט הנכון'}</small>${ans.html}`;
   $('#fbEx').innerHTML = heT(q.x);
-  $('#fbSay').hidden = !canSpeak;
+  $('#fbSay').hidden = !canSay;
+  preloadSay([ans.txt]);
   $('#fbSay').onclick = () => speak(ans.txt);
   $('#fbNext').textContent = R.kind !== 'practice' && R.hearts > 0 && R.i + 1 >= R.qs.length ? 'לסיום' : 'המשך';
   requestAnimationFrame(() => fb.classList.add('on'));
@@ -653,6 +707,7 @@ $('#btnPeek').onclick = () => {
   const L = D.levels[R.q.lvl];
   $('#peekTitle').textContent = L.lesson.title;
   $('#peekBody').innerHTML = lessonHTML(L);
+  preloadSay(L.lesson.ex.map(e => e[0]));
   openModal('peek');
 };
 

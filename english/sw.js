@@ -1,8 +1,8 @@
 /* Offline support for the grammar game only.
    Its scope is this folder, so it never touches other pages on the same site,
    and it only manages caches whose names start with "grammar-quest-". */
-const CACHE = 'grammar-quest-v1';
-const FILES = ['./', 'index.html', 'style.css', 'data.js', 'game.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'grammar-quest-v2';
+const FILES = ['./', 'index.html', 'style.css', 'data.js', 'voice/voice.js', 'game.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
